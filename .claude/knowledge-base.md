@@ -1,0 +1,97 @@
+# Knowledge base: OpsAgent (working name)
+
+Last updated: 2026-12-18. Nothing is built yet; this is the starting context from the planning
+conversation. If code and this file disagree, the code wins: fix this file in the same PR.
+
+## What it is
+An AI operations agent for SaaS customer support. A startup connects it to their support inbox and
+tools. For each ticket the agent investigates with tools (help docs, the customer's account,
+orders and billing, error logs), then resolves it: answers, takes a bounded action (for example a
+refund up to a limit), or escalates to a human. Risky actions wait for human approval. Everything is
+logged and measurable.
+
+## Why it exists (the developer's goal)
+1. **Portfolio for AI-engineering roles**, focused on LLM systems and agents rather than classic ML
+   (no feature engineering or training from scratch). The developer wants to show: agents with tools,
+   retrieval, evaluation, cost and latency engineering, fine-tuning a small model for a product, safety,
+   and production habits.
+2. **A pitch to startups**: "here is the thing you'd hire me to build, already working." The intended
+   first task at a startup is **shadow mode**: replay a month of their historical tickets read-only and
+   report what the agent would have resolved, escalated, cost and got wrong, without sending anything.
+3. **Interview readiness**: the developer reviews every PR and must be able to explain every design choice.
+
+## Positioning
+Mature products exist (Intercom Fin, Zendesk AI agents, Decagon, Sierra; named from memory, check
+current state before citing). OpsAgent is not pitched as a product to buy. It shows the developer can
+build and tune this on a startup's *own* stack, data, policies and internal tools.
+
+## Users and actors
+| Actor | Who |
+|---|---|
+| End customer | A customer of the startup who opens a ticket |
+| Support agent (human) | Startup staff who approve risky actions and take escalations |
+| Support lead / admin | Configures policies, limits, tools and integrations; reads reports |
+| Developer / operator | Runs evaluations, shadow-mode reports, deployments |
+
+## Capabilities the project should show (from the planning conversation)
+- **Multi-step agent with tools**, exposed through adapters and an MCP server where it fits.
+- **Retrieval** over the startup's help docs and policies.
+- **Bounded actions**: permissions per action, limits (refund caps), approval queue, audit trail.
+- **Shadow / replay mode** over historical tickets, with a report.
+- **Evaluation first**: a replayable ticket set with expected outcomes, automated graders checked
+  against the developer's judgement, regression runs in CI, adversarial tickets (customers trying to
+  manipulate the agent: prompt injection, social engineering for refunds).
+- **Fine-tuned small model** for triage and routing (possibly simple replies), measured against a
+  large model on quality, cost and latency.
+- **Cost and latency engineering**: model routing, caching, token and cost per ticket.
+- **Production habits**: tracing, versioned prompts and policies, a deployed demo.
+- **Realistic integrations through adapters**: a helpdesk (Zendesk, Intercom or Help Scout), billing
+  (Stripe in test mode), a knowledge base. A believable demo company with a few hundred realistic tickets.
+
+## Metrics founders care about (targets to be set in the spec)
+Share of tickets fully resolved; share escalated correctly; harmful mistakes (target zero); cost per
+ticket compared with a human; time to first response and to resolution.
+
+## Rules every change must keep
+- The agent never takes an action outside its permissions; risky actions need a human approval.
+- Every action is logged with the evidence, the model, prompt and policy versions behind it.
+- Content from customers (ticket text, attachments, fields) is untrusted data and must never be able
+  to grant the agent new powers. Lesson carried over from the developer's Sentinel project.
+- Test mode only for payments; demo data is synthetic; no real customer data.
+
+## Related projects (for context, not dependencies)
+- **Sentinel** (`E:\Sentinel`): behavioural bot and account-takeover detection with an LLM review step
+  that may only explain, never act. Paused; the developer will finish it in a dedicated week.
+- **Lucid** (lucid.tricerolabs.com): turns a client call into a build spec with confirmed / inferred /
+  unclear points. An extraction product. Paused likewise. OpsAgent must not duplicate it: OpsAgent is
+  about agents taking actions over many steps.
+
+## Where things live
+| What | Where |
+|---|---|
+| Repository (local) | `E:\OpsAgent` (git, branch `main`, no remote yet) |
+| Agent guide | `.claude/CLAUDE.md` |
+| Way of working | `.claude/sdlc.md` |
+| Decisions | `.claude/decisions.md` |
+| Spec templates (from the developer's sdlc-core kit) | `.specify/templates/` |
+| Milestone specs | `specs/<NNN-name>/` |
+| Architecture | `docs/architecture/` |
+| System design study path and topic logs (developer's learning, improvement points) | `docs/learning/system-design-study.md` |
+| PR template | `.github/pull_request_template.md` |
+
+## Accounts and git
+- GitHub: personal account **OFF-rtk** via SSH host alias `github-offrtk`
+  (`git@github-offrtk:OFF-rtk/<repo>.git`). Plain `github.com` is the work account: never use it here.
+- This repository's local git config sets the developer's personal commit identity.
+
+## Status
+- Done: folder, git repo, `.claude` methodology files, templates.
+- The system design study is finished (`docs/learning/system-design-study.md`); its decisions are in
+  `decisions.md`.
+- The system spec is clarified (`specs/000-system/spec.md`). The design is approved (`docs/architecture/system-design.md`).
+- Now (2026-12-21): the stack is accepted (D-075 to D-082; D-010 closed). Customers write in the helpdesk's chat
+  window (D-083, replaces D-019's email). Budget: D-082; no paid purchase before 30 December 2026.
+- Next: GitHub setup (needs the developer's yes: creating the repository and the first push), then the first
+  milestone's spec, plan and issues. Its first task: one real Intercom message in, one reply out (D-079).
+- **STOP before development** (developer, 2026-12-20): do not start implementing the first issue. The developer
+  has inputs on the SDLC (`sdlc.md`) to give first. Remove this line once they are agreed and written there.

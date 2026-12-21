@@ -1,0 +1,4 @@
+# Store text with LF line endings in the repository; Git converts on checkout.
+* text=auto
+*.sh text eol=lf
+*.png binary
