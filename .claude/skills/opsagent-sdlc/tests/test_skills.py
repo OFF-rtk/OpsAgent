@@ -141,3 +141,14 @@ def test_a_plan_has_the_status_line_that_shows_the_approval():
     assert "**Status**: approved by the developer, <date>" in text_of("plan")
     first_plan = (ROOT / "specs/001-working-method/plan.md").read_text(encoding="utf-8")
     assert re.search(r"^\*\*Status\*\*: approved by the developer, \d{4}-\d\d-\d\d", first_plan, re.M)
+
+
+@pytest.mark.parametrize("name", ["sync", "start"])
+def test_a_milestones_first_issue_can_start_before_its_plan_is_on_main(name):
+    """Its PR is what puts the plan on `main`, so waiting for the plan there would block every milestone."""
+    stops = " ".join(section(name, "Hard stops").split())
+    rule = next(stop for stop in stops.split("- **") if "plan" in stop.partition("**")[0] and "`main`" in stop)
+    assert "Only exception: the milestone's first issue" in rule
+    assert "`**Status**: approved by the developer, <date>`" in rule
+    assert "on the local branch the issue names" in rule
+    assert any("git show <branch>:specs/<NNN-name>/plan.md" in block for block in blocks(name, "bash"))
