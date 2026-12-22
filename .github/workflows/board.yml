@@ -1,0 +1,41 @@
+# Moves a board card when the developer answers a question, requests changes or merges (D-087).
+# The rules are in .github/scripts/move_card.py; the `if` below only avoids pointless runs.
+name: Board
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  # Not `pull_request`: this one always takes the workflow file from `main`, never from the PR.
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  move-card:
+    name: Move the card
+    if: >-
+      github.event.sender.login == 'OFF-rtk' && (
+        (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+          contains(github.event.issue.labels.*.name, 'needs-input')) ||
+        (github.event_name == 'pull_request_review' &&
+          github.event.review.state == 'changes_requested') ||
+        (github.event_name == 'pull_request_target' && github.event.pull_request.merged)
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # Always the script from `main`: a PR's own code must never run next to the secret.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      # No event text appears here: the script reads it from the file at GITHUB_EVENT_PATH.
+      - run: python3 .github/scripts/move_card.py
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
