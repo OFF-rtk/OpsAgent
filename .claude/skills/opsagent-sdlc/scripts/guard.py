@@ -381,7 +381,12 @@ def check_git(args):
 
 def check_config(args):
     options, words = split(args, ("-f", "--file", "--blob", "--type", "--default", "--comment", "--value"))
-    verb = words.pop(0) if words and words[0] in ("get", "set", "unset", "list", "edit") else None
+    verbs = ("get", "set", "unset", "list", "edit", "remove-section", "rename-section")
+    verb = words.pop(0) if words and words[0] in verbs else None
+    if verb in verbs[-2:] or has(options, "--remove-section") or has(options, "--rename-section"):
+        if "user" in [w.lower() for w in words]:  # the section that holds both the name and the email
+            return Block("git-identity", "git config that removes or renames the user section")
+        return None
     changes = verb in ("set", "unset") or has(options, "--unset") or has(options, "--unset-all") or (
         not verb and len(words) > 1 and not any(o.startswith("--get") for o in options))  # git config <name> <value>
     if changes and words and words[0].lower() in ("user.name", "user.email"):

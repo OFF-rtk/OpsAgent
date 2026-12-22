@@ -5,7 +5,7 @@ input=$(cat)
 case $input in
   *[Gg][Hh]*) ;;
   *[Gg][Ii][Tt]*push* | *[Gg][Ii][Tt]*pull* | *[Gg][Ii][Tt]*--am* | *[Gg][Ii][Tt]*rebase* | *[Gg][Ii][Tt]*reset*) ;;
-  *[Gg][Ii][Tt]*config*[Uu][Ss][Ee][Rr].*) ;;
+  *[Gg][Ii][Tt]*config*[Uu][Ss][Ee][Rr]*) ;;
   *[Gg][Ii][Tt]*filter-* | *[Gg][Ii][Tt]*[\$@]*) ;; # and a subcommand hidden in a variable
   *) exit 0 ;;
 esac
