@@ -75,11 +75,12 @@ Source: `sdlc.md` step 7.
 - Every criterion has a test, or the PR says why it cannot have one and how it was checked instead.
 
 ### VIII. Simplicity
-Source: `sdlc.md` steps 6 and 8.
+Source: `sdlc.md` steps 6 and 8, D-089.
 
 - Make the smallest change that meets the issue. Reuse what exists before adding something new. Nothing speculative.
 - An added layer, dependency or abstraction is justified in the plan, or removed.
-- A PR can be reviewed in about 30 minutes. If it cannot, propose a split.
+- A PR with product code can be reviewed by a person in about 30 minutes. If it cannot, propose a split. Setup and docs
+  PRs may stay whole (D-089).
 
 ### IX. The developer starts and accepts; the agent works in between
 Source: `sdlc.md` (Sessions, Gates), D-085, D-086, D-088.
@@ -128,4 +129,4 @@ A rule that matters should move from the last row to a script when one can check
 
 Adapted from the developer's own sdlc-core kit, whose structure follows GitHub Spec Kit (MIT, `SPEC-KIT-LICENSE`).
 
-**Version**: 1.0.0 | **Date**: 2026-12-22
+**Version**: 1.1.0 | **Date**: 2026-12-22

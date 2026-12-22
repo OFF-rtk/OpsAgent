@@ -18,7 +18,8 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
 ### 1. Milestone
 - A GitHub milestone with a one-paragraph goal and a definition of done that can be demonstrated.
 - Milestones are small enough to finish in about a week. The first is a walking skeleton that runs end to end.
-- Agents propose milestones; the developer approves them before they are created.
+- Agents propose milestones; the developer approves one before its spec is written. It is created on GitHub together
+  with its issues, after the plan's approval (step 6).
 
 ### 2. Spec (per milestone): `specs/<NNN-name>/spec.md`
 - From `.claude/skills/opsagent-sdlc/core/templates/spec.md`. **What and why only**: no technologies, files or
@@ -47,14 +48,16 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
 
 ### 6. Issues
 - The plan is split into GitHub issues under the milestone. Each issue:
-  - one reviewable change (aim: reviewable in under 30 minutes);
+  - one reviewable change. With product code, a person can review its PR in one sitting, about 30 minutes, or it is
+    split; setup and docs may stay whole (D-089);
   - links the spec requirements it serves (`FR-###`, `SC-###`);
   - acceptance criteria a test can check;
   - labels: `type:feature|fix|chore|docs|eval`, `area:<component>`; `needs-input` while waiting for the developer.
     Where an issue stands is the board's Status (below), not a label.
-- Agents may create issues once the developer has approved the plan.
+- Once the developer has approved the plan, agents create the milestone and its issues. The approval is the plan's
+  Status line; nobody asks for it a second time.
 - Each issue gets a code trace (how the code behaves today, cited `path:line`), tasks and tests; the spec and
-  plan stay at milestone level (D-088).
+  plan stay at milestone level (D-088). The trace and tasks live in `specs/<NNN>/issues/<issue>-<slug>/`.
 
 ### 7. Implement (per issue)
 - Branch: `<issue-number>-<short-slug>` from up-to-date `main`.
@@ -73,8 +76,9 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
 - One PR per issue, using `.github/pull_request_template.md`. It says `Part of #N`, never `Closes #N`: GitHub would
   close the issue on merge and the card would skip Production verification. The description teaches: what changed,
   **why this way, what was rejected, what fails without it**, how each acceptance criterion is tested,
-  eval results if relevant, known limits, and **questions the developer should be able to answer** about
-  this change (for interview practice).
+  the checks run and not run, eval results if relevant, the agent's assumptions, known limits, how to QA it and what to
+  check after the merge, and **questions the developer should be able to answer** about this change (for interview
+  practice).
 - The PR is opened as a draft while the agent tests (board: Testing). Playwright covers the screen; CI must pass.
   The agent fixes failures on its own branch.
 - When everything is green, the agent marks it ready, requests the developer's review and moves the card to QA.
@@ -90,7 +94,7 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 
 | Status | Meaning | Moved there by | Assigned to |
 |---|---|---|---|
-| Todo | Issue written, in a milestone | built-in auto-add | nobody |
+| Todo | Issue written, in a milestone | the agent that creates the issue | nobody |
 | In progress | An agent session is working on it | the agent | OFF-rtk-bot |
 | Needs input | The agent asked a question in an issue comment and added `needs-input` | the agent | OFF-rtk |
 | Testing | Code done; draft PR; the agent runs the tests, Playwright included | the agent | OFF-rtk-bot |
@@ -110,8 +114,22 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 
 ## Sessions
 - **The tooling is the opsagent-sdlc plugin** in `.claude/skills/opsagent-sdlc/` (D-088). It holds the constitution
-  (`core/constitution.md`: the rules no change may break), the templates, the guard hook, the board helper and the
-  citation check. Its skills come with issue 4; until then, these files are the instructions.
+  (`core/constitution.md`: the rules no change may break), the templates, the guard hook, the board helper, the
+  citation check and eight skills, called as `/opsagent-sdlc:<skill>`:
+
+  | Skill | What it does | Steps above |
+  |---|---|---|
+  | `milestone` | Proposes a milestone; writes and checks its spec | 1 to 4 |
+  | `plan` | Design, decisions, diagram and issue texts, up to the developer's approval | 5, 6 |
+  | `sync` | Reports what waits on whom; starts and briefs issue sessions | Sync, below |
+  | `start` | An issue's new session takes the issue: Todo → In progress | 7 |
+  | `run` | Trace, tasks, tests, code, draft PR, checks: In progress → QA | 6 to 9 |
+  | `ask` | Every blocking question in one issue comment, and picking up after the answer | The board |
+  | `fix` | Review comments one by one, back to QA | 10 |
+  | `verify` | The developer's check after the merge | Production verification |
+
+  The skills say how; this file says what and wins when they differ. A session loads the plugin from the main folder
+  when it starts, so a change to it works after the merge, a pull there and a new session.
 - **Green light**: the developer's approval of a milestone's plan. Agents then pick up that milestone's Todo issues
   on their own, at most **2 issue sessions at once** (D-088).
 - **One new session per issue, one PR each.** It starts fresh, reads these files, works in its own worktree and
@@ -136,12 +154,12 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 
 ## Sync
 When the developer says "sync" (or starts a session), read the board, the open milestone, its issues, open PRs,
-review comments and CI status from GitHub, and report what is waiting on the developer (Needs input, QA, Production
-verification) and what the agents will do next. Then do it.
+review comments and CI status from GitHub (the `sync` skill), and report what is waiting on the developer (Needs input,
+QA, Production verification) and what the agents will do next. Then do it.
 
 ## GitHub permissions for agents (D-008)
 - **Allowed**: push feature branches; open and update PRs; create and edit issues, labels and milestones
-  (milestones only after the developer approves them); comment; assign; move board cards.
+  (milestones only after the developer approves their plan); comment; assign; move board cards.
 - **Never**: merge; push to `main`; force-push; delete branches others may use; change branch protection,
   secrets, settings, collaborators or visibility.
 - **Server-side enforcement** (set up by the developer 2026-12-21, D-084): `main` takes changes only through PRs with

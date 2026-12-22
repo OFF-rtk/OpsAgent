@@ -73,9 +73,10 @@ ticket compared with a human; time to first response and to resolution.
 | Agent guide | `.claude/CLAUDE.md` |
 | Way of working | `.claude/sdlc.md` |
 | Decisions | `.claude/decisions.md` |
-| Our plugin: constitution, guard hook, board helper, citation check | `.claude/skills/opsagent-sdlc/` |
+| Our plugin: skills, constitution, guard hook, board helper, citation check | `.claude/skills/opsagent-sdlc/` |
 | Spec templates (adapted from GitHub Spec Kit, MIT licence beside them) | `.claude/skills/opsagent-sdlc/core/templates/` |
-| Milestone specs | `specs/<NNN-name>/` |
+| Milestone specs and plans | `specs/<NNN-name>/` |
+| An issue's code trace and tasks | `specs/<NNN-name>/issues/<issue>-<slug>/` |
 | Architecture | `docs/architecture/` |
 | System design study path and topic logs (developer's learning, improvement points) | `docs/learning/system-design-study.md` |
 | PR template | `.github/pull_request_template.md` |
@@ -96,6 +97,6 @@ ticket compared with a human; time to first response and to resolution.
 - GitHub is set up (2026-12-21): `OFF-rtk/OpsAgent` is public, `main` is protected (D-084), the machine account
   OFF-rtk-bot does the agents' GitHub work (D-085), and the board is https://github.com/users/OFF-rtk/projects/1
   (D-086, D-087). The developer's SDLC inputs are in `sdlc.md` and D-084 to D-088.
-- Next: milestone 0, the working method itself (`specs/001-working-method/plan.md`): record the decisions, the board
-  automation, and the opsagent-sdlc plugin (D-088). Then milestone 1, the walking skeleton; its first task: one real
-  Intercom message in, one reply out (D-079).
+- Milestone 0, the working method itself (`specs/001-working-method/plan.md`): the decisions, the board automation and
+  the opsagent-sdlc plugin (D-088) are built; its skills came last.
+- Next: milestone 1, the walking skeleton; its first task: one real Intercom message in, one reply out (D-079).

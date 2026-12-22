@@ -1,6 +1,6 @@
 # Tasks: [FEATURE NAME]
 
-**Input**: `spec.md`, `plan.md`, `research.md` (and `data-model.md`, `contracts/` if present)
+**Input**: the issue, the milestone's `spec.md` and `plan.md`, and this issue's `research.md` if there is one
 **Tests**: mandatory and written first (core Article VII). Each test task names the acceptance
 scenario it proves; each must fail for the spec's reason before its implementation task starts.
 
