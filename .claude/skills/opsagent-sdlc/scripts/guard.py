@@ -10,11 +10,13 @@ How it decides:
   2. `check_git`, `check_gh` and `check_web` look at each git, gh or curl command.
   3. For gh, only known reads pass freely. Anything else counts as a write and must be made as OFF-rtk-bot.
   4. When the part that matters is hidden in a variable or a file, the command is blocked, not guessed.
+  5. A command that uses the bot's login passes only if gh really has that login (`bot_signed_in`).
 
 Limits: it reads command text. A script file, a gh alias or a deliberate disguise gets past it. It catches mistakes;
 the required approval on `main` (D-084) is the real protection.
 """
 import json
+import os
 import re
 import sys
 
@@ -36,6 +38,14 @@ RULES = {
     "history": ("Pushed history is never rewritten (CLAUDE.md, hard rules). Pushes go to the bot's address, so git "
                 "keeps no local record of which commits are already on GitHub: the guard treats all of them as pushed.",
                 "Make a new commit, undo with `git revert`, or bring in changes with `git merge`."),
+    "git-identity": ("Agents leave the git identity unchanged (sdlc.md, Identities). Worktrees share one config file, so "
+                     "this would also change the developer's identity in the main folder.",
+                     "Give the identity with the commit: git -c user.name=\"OFF-rtk-bot\" "
+                     "-c user.email=\"371787375+OFF-rtk-bot@users.noreply.github.com\" commit ..."),
+    "signed-out": ("Every GitHub write is made as OFF-rtk-bot (D-085). Without a login for the bot, gh ignores the empty "
+                   "token and acts as the developer.",
+                   "Stop and ask the developer to sign the bot in with `gh auth login`, then make OFF-rtk the active "
+                   "account again with `gh auth switch --user OFF-rtk`."),
     "settings": ("Agents never change repository settings, visibility, protection, secrets or collaborators, and "
                  "never create repositories (CLAUDE.md, hard rules).",
                  "Give the developer the exact command or the settings page, and why it is needed."),
@@ -239,7 +249,8 @@ class Shell:
 
 # --- 2. Finding git, gh and curl, and who gh runs as -------------------------------------------------------------------
 
-BOT_TOKEN = re.compile(rf"[\"$(\s]*gh auth token (--user|-u)[ =]{BOT}( 2>/dev/null)?[\s)\"]*", re.I)
+BOT_LOGIN = re.compile(rf"gh auth token (--user|-u)[ =]{BOT}", re.I)
+BOT_TOKEN = re.compile(rf"[\"$(\s]*{BOT_LOGIN.pattern}( 2>/dev/null)?[\s)\"]*", re.I)
 KEYWORDS = {"if", "then", "elif", "else", "while", "until", "do", "!", "time", "command", "exec", "builtin", "nohup",
             "sudo"}
 LAUNCHERS = {"env", "xargs", "timeout", "nice", "stdbuf", "winpty", "find", "start", "start-process", "parallel"}
@@ -348,6 +359,8 @@ def check_git(args):
         return Block("unreadable", "git with its subcommand in a variable")
     if sub == "push":
         return check_push(args)
+    if sub == "config":
+        return check_config(args)
 
     rewrites = sub in ("filter-branch", "filter-repo")
     if sub == "commit":
@@ -364,6 +377,16 @@ def check_git(args):
         rewrites = bool(target) and target[0] not in ("HEAD", "@") and (
             moves or bool(re.search(r"[~^]|@\{|^[0-9a-f]{7,40}$|^origin/", target[0])))
     return Block("history", f"git {sub}, which rewrites commits") if rewrites else None
+
+
+def check_config(args):
+    options, words = split(args, ("-f", "--file", "--blob", "--type", "--default", "--comment", "--value"))
+    verb = words.pop(0) if words and words[0] in ("get", "set", "unset", "list", "edit") else None
+    changes = verb in ("set", "unset") or has(options, "--unset") or has(options, "--unset-all") or (
+        not verb and len(words) > 1 and not any(o.startswith("--get") for o in options))  # git config <name> <value>
+    if changes and words and words[0].lower() in ("user.name", "user.email"):
+        return Block("git-identity", f"git config that changes {words[0].lower()}")
+    return None
 
 
 def check_push(args):
@@ -516,13 +539,23 @@ def check_web(name, args):
 
 
 def bot_signed_in():
-    return None
+    """Whether gh has a login for the bot. This reads the saved login; it does not call GitHub."""
+    import subprocess  # only needed here, and it slows the start of every other check
+    env = {k: v for k, v in os.environ.items() if k.upper() not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    try:
+        done = subprocess.run(["gh", "auth", "token", "--user", BOT], capture_output=True, text=True, timeout=10, env=env)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return done.returncode == 0 and bool(done.stdout.strip())
 
 
 def main():
     try:
         call = json.loads(sys.stdin.buffer.read().decode("utf-8"))
-        block = check(call["tool_input"].get("command") or "", call["tool_name"] == "PowerShell")
+        command = call["tool_input"].get("command") or ""
+        block = check(command, call["tool_name"] == "PowerShell")
+        if not block and BOT_LOGIN.search(command) and not bot_signed_in():
+            block = Block("signed-out", "a command as OFF-rtk-bot, which is not signed in to gh")
     except Exception as error:  # guard.sh only sends commands a rule may cover, so do not wave it through
         block = (f"Blocked by the opsagent-sdlc guard: it could not read this command ({type(error).__name__}).\n"
                  "Instead: write the command more simply. If that does not help, tell the developer.")
