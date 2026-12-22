@@ -123,3 +123,21 @@ def test_github_writes_appear_only_in_bash_blocks_where_the_guard_test_sees_them
 def test_the_pr_template_has_the_parts_the_skills_fill_in(heading):
     template = (ROOT / ".github/pull_request_template.md").read_text(encoding="utf-8")
     assert f"\n## {heading}\n" in template
+
+
+def test_nothing_is_created_on_github_before_the_plan_is_approved():
+    assert "GH_TOKEN" not in text_of("milestone")  # every GitHub write carries it
+    steps = section("plan", "Steps")
+    order = ["Do they approve the plan?", "git show <branch>:specs/<NNN-name>/plan.md",
+             "gh api repos/OFF-rtk/OpsAgent/milestones -f", "gh issue create"]
+    found = [steps.find(part) for part in order]
+    assert -1 not in found, dict(zip(order, found))
+    assert found == sorted(found)
+
+
+def test_a_plan_has_the_status_line_that_shows_the_approval():
+    line = re.compile(r"^\*\*Status\*\*: ", re.M)
+    assert line.search((PLUGIN / "core/templates/plan.md").read_text(encoding="utf-8"))
+    assert "**Status**: approved by the developer, <date>" in text_of("plan")
+    first_plan = (ROOT / "specs/001-working-method/plan.md").read_text(encoding="utf-8")
+    assert re.search(r"^\*\*Status\*\*: approved by the developer, \d{4}-\d\d-\d\d", first_plan, re.M)
