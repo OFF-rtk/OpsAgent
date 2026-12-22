@@ -70,7 +70,7 @@ def test_an_answer_on_a_needs_input_issue_goes_back_to_the_bot():
 
 def test_changes_requested_goes_back_to_the_bot():
     assert move_card.decide("pull_request_review", review_event()) == Move(
-        issue=7, status="In progress", assignee=BOT
+        issue=7, status="In progress", assignee=BOT, review_of=12
     )
 
 
@@ -130,10 +130,14 @@ def test_other_events_are_ignored(event_name, event):
 
 
 @pytest.mark.parametrize("head_repo", [{"full_name": "a-stranger/OpsAgent"}, None])
-def test_a_pr_from_a_fork_cannot_name_one_of_our_issues(head_repo):
+@pytest.mark.parametrize(
+    ("event_name", "build"),
+    [("pull_request_review", review_event), ("pull_request_target", closed_event)],
+)
+def test_a_pr_from_a_fork_cannot_name_one_of_our_issues(event_name, build, head_repo):
     head = {"ref": "7-some-work", "repo": head_repo}
     with pytest.raises(Ignore, match="fork"):
-        move_card.decide("pull_request_review", review_event(head=head))
+        move_card.decide(event_name, build(head=head))
 
 
 # --- Which issue a PR belongs to ---
@@ -192,11 +196,13 @@ class FakeGitHub:
             "state": state,
             "labels": [{"name": name} for name in labels],
         } | extra
+        self.pull_request = {"number": 12, "state": "open"}
         self.assignees = ["someone"]
         self.status = "Before"
         self.options = {"In progress": "opt-1", "Production verification": "opt-2"}
         self.writes = []
         self.fail_on = None
+        self.refuse_status = None
 
     @property
     def labels(self):
@@ -205,6 +211,9 @@ class FakeGitHub:
     def __call__(self, method, path, body=None):
         if path == "/graphql":
             return self.graphql(body["query"], body["variables"])
+        if path == f"/repos/{REPO}/pulls/12":
+            assert method == "GET"
+            return self.pull_request
         assert path.startswith(f"/repos/{REPO}/issues/7")
         if method == "GET":
             return self.issue
@@ -225,6 +234,11 @@ class FakeGitHub:
             assert variables == {"project": "BOARD", "issue": "ISSUE_7"}
             return {"data": {"addProjectV2ItemById": {"item": {"id": "CARD_7"}}}}
         if "updateProjectV2ItemFieldValue" in query:
+            if self.refuse_status:  # GitHub sends this with status 200
+                return {
+                    "data": {"updateProjectV2ItemFieldValue": None},
+                    "errors": [{"type": "FORBIDDEN", "message": self.refuse_status}],
+                }
             self.write("STATUS")
             assert variables["card"] == "CARD_7" and variables["field"] == "STATUS"
             names = {option: name for name, option in self.options.items()}
@@ -364,3 +378,35 @@ def test_a_failed_call_ends_red_with_the_reason(tmp_path, capsys):
     github.fail_on = "STATUS"
     assert run_main(tmp_path, "issue_comment", comment_event(), github) == 1
     assert "502" in capsys.readouterr().out
+
+
+def test_an_error_inside_a_200_reply_ends_red_and_reports_no_move(tmp_path, capsys):
+    github = FakeGitHub()
+    github.refuse_status = "Resource not accessible"
+    assert run_main(tmp_path, "issue_comment", comment_event(), github) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("::error::") and "Resource not accessible" in out
+    assert github.writes == []
+
+
+def test_changes_requested_on_an_open_pr_moves_the_card(tmp_path):
+    github = FakeGitHub(labels=("type:feature",))
+    assert run_main(tmp_path, "pull_request_review", review_event(), github) == 0
+    assert (github.status, github.assignees) == ("In progress", [BOT])
+
+
+def test_an_old_changes_requested_run_does_not_move_the_card_back(tmp_path, capsys):
+    """The event still says the PR is open; only GitHub knows that it was merged since."""
+    github = FakeGitHub(labels=("type:feature",))
+    github.pull_request["state"] = "closed"  # also what GitHub says for a merged PR
+    event = review_event()
+    assert run_main(tmp_path, "pull_request_review", event, github) == 0
+    assert "No move" in capsys.readouterr().out
+    assert github.writes == []
+
+
+def test_a_merge_moves_the_card_although_its_pr_is_no_longer_open(tmp_path):
+    github = FakeGitHub(labels=("type:feature",))
+    github.pull_request["state"] = "closed"
+    assert run_main(tmp_path, "pull_request_target", closed_event(), github) == 0
+    assert (github.status, github.assignees) == ("Production verification", [DEVELOPER])
