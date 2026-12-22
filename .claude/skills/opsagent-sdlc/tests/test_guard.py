@@ -169,6 +169,7 @@ def test_other_identities_are_blocked(prefix):
 def test_the_bot_login_covers_only_its_own_command():
     assert rule(BOT + "gh issue view 3 && gh issue close 3") == "identity"
     assert rule("export " + BOT + "; unset GH_TOKEN; gh issue close 3") == "identity"
+    assert rule(PS_BOT + "Remove-Item Env:GH_TOKEN; gh issue close 3", powershell=True) == "identity"
 
 
 def test_an_unknown_gh_command_counts_as_a_write():
@@ -281,6 +282,7 @@ def test_a_merge_is_found_wherever_it_sits(command):
     "Invoke-Expression 'gh pr merge 5'",
     "& \"$env:USERPROFILE\\bin\\gitbash.cmd\" -c \"gh pr merge 5\"",
     "GH.EXE pr merge 5",
+    "Start-Process gh -ArgumentList 'pr','merge','5'",
 ])
 def test_a_merge_is_found_in_powershell(command):
     assert rule(command, powershell=True) == "merge"
@@ -365,6 +367,18 @@ def test_hook_lets_ordinary_commands_through():
     assert run_hook(call("Bash", "git log --grep 'caf\u00e9'")) == (0, "")
 
 
-def test_hook_blocks_git_commands_when_it_cannot_read_its_input():
-    code, reason = run_hook("not json, but it mentions git")
+def test_the_shell_filter_sends_every_git_rule_to_python():
+    """guard.sh skips Python for speed, so a git command that guard.py blocks must never be skipped."""
+    commands = [*BLOCKED_EVEN_AS_BOT["history"], "git push", "git push origin main", "git push --force origin 3-x",
+                'git "$@"', "Git $x"]
+    commands = [c for c in commands if "gh" not in c]
+    assert all(rule(c) for c in commands)
+    script = 'python() { cat >/dev/null; echo sent; }; while read -r line; do (printf %s "$line" | . "$FILTER"); done'
+    done = subprocess.run([git_bash(), "-c", script], input="\n".join(commands + ["git status", ""]).encode(),
+                          capture_output=True, env={**os.environ, "FILTER": (PLUGIN / "scripts/guard.sh").as_posix()})
+    assert done.stdout.decode().split() == ["sent"] * len(commands)
+
+
+def test_hook_blocks_when_it_cannot_read_its_input():
+    code, reason = run_hook("not json, but it mentions gh")
     assert code == 2 and "could not" in reason
