@@ -48,6 +48,7 @@ class Move:
     status: str
     assignee: str
     answers_question: bool = False
+    review_of: int | None = None  # the reviewed PR's number
 
 
 # --- Which move does this event ask for? No network here. ---
@@ -70,7 +71,10 @@ def decide(event_name, event):
             if event["review"]["state"] != "changes_requested":
                 raise Ignore("the review does not request changes.")
             refuse_fork(event)
-            return Move(issue_of(event["pull_request"]), "In progress", BOT)
+            pull_request = event["pull_request"]
+            return Move(
+                issue_of(pull_request), "In progress", BOT, review_of=pull_request["number"]
+            )
 
         case ("pull_request_target", "closed"):
             pull_request = event["pull_request"]
@@ -151,7 +155,13 @@ mutation($project: ID!, $card: ID!, $field: ID!, $option: String!) {
 def apply(move, repository, api):
     issue_path = f"/repos/{repository}/issues/{move.issue}"
 
-    # The event is a snapshot. Ask how the issue is now, so a late or repeated run does no harm.
+    # The event is a snapshot, so ask how things are now. That stops a late or repeated run once
+    # the PR is no longer open, the issue is closed or the question is answered. It does not stop
+    # every one: an old review run still moves the card while its PR is open, for example in QA.
+    if move.review_of is not None:
+        pull_request = api("GET", f"/repos/{repository}/pulls/{move.review_of}")
+        if pull_request["state"] != "open":  # a merged PR is "closed" too
+            raise Ignore(f"pull request #{move.review_of} is no longer open.")
     issue = api("GET", issue_path)
     if "pull_request" in issue:
         raise Problem(f"#{move.issue} is a pull request, not an issue. No card was moved.")
