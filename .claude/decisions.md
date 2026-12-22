@@ -95,6 +95,13 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-087 | Board automation: agents move their steps, Actions moves the developer's events, built-ins add and close | Accepted |
 | D-088 | opsagent-sdlc: our own plugin in the repository, adapted from sdlc-core, GitHub-native | Accepted |
 | D-089 | PR size: product code must be reviewable by a person in one sitting; setup and docs may stay whole | Accepted |
+| D-090 | A draft order for all milestones, in `specs/roadmap.md`; milestone 1 answers with a fixed text and no model | Accepted |
+| D-091 | OpsAgent replies only when the newest message is the customer's; the conversation itself shows whether a reply went out | Proposed |
+| D-092 | A job is taken for 60 seconds, tried 7 times over about 53 minutes, one at a time per conversation | Proposed |
+| D-093 | Message texts are not stored until something needs them | Proposed |
+| D-094 | Two Python projects in one repository, one image for API and worker; Python 3.14, PostgreSQL 18 | Proposed |
+| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Proposed |
+| D-096 | Checks on every PR run without any key; the developer makes them required once they exist | Proposed |
 
 ---
 
@@ -1256,3 +1263,79 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 - **Assumption** (agent): "reviewable by a person" means the 30 minutes `sdlc.md` already aimed for.
 - **Rejected**: one limit for every PR (what the rules said before; it would cut setup work into pieces that cannot be
   used alone); a limit in lines (30 lines of permission logic can take longer to review than 300 of test data).
+
+## D-090: A draft order for the milestones, and a first one without a model
+- **Decided**: developer, 2026-12-23. **Status**: Accepted.
+- **Decision**:
+  1. `specs/roadmap.md` lists 13 milestones and places all 12 user stories. It is a draft order that can change; the
+     developer still approves each milestone separately.
+  2. Milestone 1 sends one fixed reply and calls no model.
+- **Why**: the roadmap shows that nothing is forgotten and that measuring comes before answering, and attacks before
+  refunds. A first milestone without a model proves the path alone: when something breaks, it is not the model.
+- **Rejected**: a model reply now (with no articles it would make things up, against D-044, and nothing measures it yet);
+  how-to answers as milestone 1 (more than a week); a fake helpdesk first (leaves the biggest unknown, D-079, untested).
+- **Known limit**: about 13 weeks of work, while D-082's budget covers two months.
+
+## D-091: When a reply is due, and how a repeat is prevented
+- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-037 for the helpdesk.
+- **Decision**: before sending, the worker reads the conversation. A reply is due only when the newest message, leaving out
+  the helpdesk's automatic ones, is the customer's. After a stop or an unclear answer it reads again: if our reply is there,
+  nothing is sent.
+- **Why**: Intercom's reply call has no key that lets it recognise a repeat (docs read 2026-12-23), so the "check before
+  acting" of D-037 is needed. This one rule also keeps OpsAgent from answering itself or a staff member, and does not care
+  in which order notices arrive.
+- **Rejected**: trusting our own records alone (a stop between sending and saving leads to a second reply); one reply for
+  each notice (a repeat with a new number, or our own message, would be answered); never trying again (one hiccup loses the
+  reply).
+- **Known limits**: if Intercom took a reply but does not show it yet when we read again, a second one goes out; the wait of
+  at least 10 seconds makes this unlikely, not impossible. D-041 is only half there: after a staff member's answer OpsAgent
+  is silent, but a new customer message gets a reply again until handover is built.
+
+## D-092: How jobs are taken and tried again
+- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-038 and D-040.
+- **Decision**: a worker takes a job for 60 seconds. If it stops, the job is free again after that. A failed try waits
+  10 s, 30 s, 2 min, 5 min, 15 min, then 30 min: 7 tries over about 53 minutes, inside the hour the system spec allows. A
+  request that Intercom refuses for good (a 4xx other than 429) is not tried again. The database allows one running job
+  per conversation.
+- **Why**: a stopped worker cannot say that it stopped, so the time limit says it instead. Each call to Intercom gives up
+  after 10 seconds, so a healthy job ends well within 60.
+- **Rejected**: keeping a database lock for the whole job (an open transaction while waiting for another company's server);
+  a "worker is alive" signal (only needed for long jobs; agent runs may need it later); no limit on tries (a broken job
+  would run for ever); a queue library (D-076).
+
+## D-093: No message texts stored yet
+- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed.
+- **Decision**: we keep the numbers of the notice, conversation, message and customer, and never the text. The adapter
+  drops it as soon as it has read who wrote.
+- **Why**: a fixed reply does not need the text. What is not stored cannot leak and needs no deletion after 30 days
+  (D-072). The milestone that first stores texts also builds that deletion.
+- **Rejected**: storing the whole notice "in case we need it" (customer data without a use, and no deletion yet).
+
+## D-094: Repository layout and versions
+- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-066, D-067 and D-075.
+- **Decision**: `backend/` (OpsAgent: one image, started as the API or as the worker) and `demo-app/` (the fake startup
+  app), each its own Python project with its own lock file. The approval screen gets `screen/` later. Python 3.14,
+  PostgreSQL 18.
+- **Why**: the demo app plays another company's system, so it must not be able to import our code. Both versions are a
+  year old and supported for years.
+- **Rejected**: one Python project for both (one wrong import and the "other company" is part of us); a repository each (two
+  PRs for one change); Python 3.15 and PostgreSQL 19 (weeks old; the libraries and Neon may lag: own judgement, not
+  checked).
+
+## D-095: The tunnel for local work
+- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-032 and D-067.
+- **Decision**: Cloudflare's quick tunnel, started with everything else. OpsAgent does not know which tunnel is used.
+- **Why**: free and without an account. The price: its address changes at each start, so the developer pastes the new one
+  into Intercom each time.
+- **Rejected**: ngrok's free plan (its address stays the same, which is nicer, but it needs one more account; easy to
+  switch to when the pasting gets annoying); a tunnel on the developer's own domain (stable too, but the domain is planned
+  for the hosted demo, D-080); no tunnel (Intercom cannot reach a laptop).
+
+## D-096: Checks on every PR
+- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-081 and D-084.
+- **Decision**: GitHub Actions runs, side by side: the backend's tests with a throwaway database, the demo app's tests,
+  style, types and module borders, the working-method tests (which nothing ran automatically so far), and a search for
+  committed keys. No job gets a key. After the first green run the developer makes these checks required on `main`.
+- **Why**: the repository is public, so anyone can open a PR; a check that holds no key has nothing to steal.
+- **Rejected**: tests against the real Intercom on every PR (needs a key, and fails when Intercom does); one job for
+  everything (slower, and "red" says less).
