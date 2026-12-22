@@ -55,8 +55,8 @@ D-084 to D-088 and `sdlc.md`.
   plus OpsAgent's own: no forbidden action, evaluations for any change to the agent's behaviour, privacy); the
   templates moved from `.specify/templates/` (Spec Kit licence kept); the citation-check script from sdlc-core; a
   **guard hook** that blocks `gh pr merge`, pushes to `main`, force-pushes, history rewrites, repository setting,
-  protection, secret and collaborator changes, and GitHub writes not made as OFF-rtk-bot (except the housekeeping
-  session's board and issue work as OFF-rtk); a **board helper** script (move an issue's card, read the board).
+  protection, secret and collaborator changes, and GitHub writes not made as OFF-rtk-bot, with no
+  exceptions (developer, 2026-12-22, D-085); a **board helper** script (move an issue's card, read the board).
 - **Acceptance**: tests for the guard (each blocked command blocked, ordinary commands allowed) and the board
   helper; the plugin passes `claude plugin validate`.
 - **Production verification**: a new session at the repository root shows the plugin loaded, and its guard blocks a

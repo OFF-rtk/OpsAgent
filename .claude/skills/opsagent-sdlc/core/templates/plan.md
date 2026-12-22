@@ -26,20 +26,15 @@
 | Article | Before design | After design | Note |
 |---|---|---|---|
 | I. Spec First | | | |
-| II. Mark Unknowns | | | |
+| II. Resolve From Evidence | | | |
 | III. Trace Before Plan | | | citation check result |
-| IV–VI. Project articles (one row each) | | | |
+| IV. No Forbidden Action | | | |
+| V. Evaluate Behaviour Changes | | | |
+| VI. Privacy | | | |
 | VII. Test First | | | |
 | VIII. Simplicity | | | |
-| IX. Humans Decide | | | |
-| X. Local and Reversible | | | |
-
-## Before-plan Check
-
-<!-- Only if the project defines one (project.json "beforePlan"). Name it, say whether it applied
-     to this change and why, and record its result. Otherwise: "Not defined for this project." -->
-
-[Check name]: [applied | not applicable because ...]. Result: [...]
+| IX. The Developer Starts and Accepts | | | |
+| X. On GitHub, As the Bot, Reversible | | | |
 
 ## Design
 
@@ -65,19 +60,15 @@
 ### Documentation (this feature)
 
 ```text
-[specsDir]/
-├── intake.md        prepared input
+specs/[NNN-name]/
 ├── spec.md          specify, clarify
-├── checklists/      checklist (human-ticked)
+├── checklists/      checklist (agent-ticked, citing the spec)
 ├── research.md      plan, phase 0: trace brief
 ├── plan.md          plan, phase 1
 ├── data-model.md    plan, only if relevant
 ├── contracts/       plan, only if relevant
 ├── quickstart.md    plan, only if relevant
-├── tasks.md         tasks, converge (append-only)
-├── evidence.md      implement: test and check runs
-├── review-fixes.md  fix stage, if any
-└── report.md        finish
+└── tasks.md         tasks, converge (append-only)
 ```
 
 ### Source Code (files this change touches)

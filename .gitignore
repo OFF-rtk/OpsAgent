@@ -8,6 +8,7 @@
 # Local Claude Code files that belong to this machine only
 .claude/settings.local.json
 .claude/test-runs/
+.claude/worktrees/
 
 # Python
 __pycache__/

@@ -21,7 +21,8 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
 - Agents propose milestones; the developer approves them before they are created.
 
 ### 2. Spec (per milestone): `specs/<NNN-name>/spec.md`
-- From `.claude/skills/opsagent-sdlc/core/templates/spec.md`. **What and why only**: no technologies, files or code structure.
+- From `.claude/skills/opsagent-sdlc/core/templates/spec.md`. **What and why only**: no technologies, files or
+  code structure.
 - Prioritised user stories with Given/When/Then scenarios (including "must not" outcomes),
   requirements `FR-###`, measurable success criteria `SC-###`, edge cases, assumptions, out of scope.
 - At most 3 `[NEEDS CLARIFICATION]` markers. Everything else becomes a labelled assumption.
@@ -99,7 +100,8 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 
 - Back moves: the developer's answer on a `needs-input` issue → In progress (Actions removes the label); "changes
   requested" on the PR → In progress.
-- Agents move their own steps with `gh project item-edit`, as the machine account.
+- Agents move their own steps as the machine account, with the board helper (it calls `gh project item-edit`):
+  `python .claude/skills/opsagent-sdlc/scripts/board.py move <issue> "<status>"`; `show` lists the board.
 - **Production verification**, until the hosted demo exists: the production-like local run (the same container images
   built from `main`, production settings, its own database, Intercom through a tunnel). Afterwards: the hosted demo,
   deployed from `main` after each merge.
@@ -107,8 +109,9 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
   recommended answer, so it is answered on GitHub.
 
 ## Sessions
-- **The tooling is the opsagent-sdlc plugin** in `.claude/skills/opsagent-sdlc/` (D-088; to be built). Until it
-  exists, these files are the instructions.
+- **The tooling is the opsagent-sdlc plugin** in `.claude/skills/opsagent-sdlc/` (D-088). It holds the constitution
+  (`core/constitution.md`: the rules no change may break), the templates, the guard hook, the board helper and the
+  citation check. Its skills come with issue 4; until then, these files are the instructions.
 - **Green light**: the developer's approval of a milestone's plan. Agents then pick up that milestone's Todo issues
   on their own, at most **2 issue sessions at once** (D-088).
 - **One new session per issue, one PR each.** It starts fresh, reads these files, works in its own worktree and
@@ -125,8 +128,8 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
     (GitHub's private address). Not `git config user.name ...`: worktrees share one config file, so that would also
     change the developer's identity in the main folder.
   - Push through the bot's SSH host: `git push git@github-offrtk-bot:OFF-rtk/OpsAgent.git <branch>`.
-- Exception: the housekeeping session works as OFF-rtk for issues, labels, milestones and the board (the board is
-  owned by OFF-rtk). It never opens PRs.
+- **No exceptions**: every agent session writes to GitHub as the bot, the housekeeping session included (developer,
+  2026-12-22, D-085). The guard hook blocks a write made any other way.
 - **The developer, as OFF-rtk**: answers questions, reviews, approves, merges, checks production, closes issues.
 - Never the work account (2HMG-CC-Dev).
 
