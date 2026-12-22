@@ -1199,6 +1199,17 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   scopes, made by the developer on the machine account and stored as a repository secret (never seen by Claude).
 - **Rejected**: everything in Actions (agents already know when they change step; fewer moving parts); everything by
   hand (the developer's moves would be forgotten).
+- **Note, 2026-12-22** (set up by the developer): a repository Actions policy, **"Board automation events"**, allows
+  `pull_request_target`, `pull_request_review` and `issue_comment` for `.github/workflows/board.yml` only.
+  - **Why it is needed**: since 2026-12-02 GitHub blocks `pull_request_target` by default in public repositories
+    ([changelog](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2), read
+    2026-12-22). The run for the merge of PR #6 therefore failed before its job started, and no card moved.
+  - **Why it is safe here**: GitHub blocks the trigger because it gives a job the secrets even for a stranger's PR,
+    which is dangerous when the job runs that PR's code. This job runs only the script from `main`.
+  - **Rejected**: the `pull_request` trigger, which needs no policy but takes the workflow file from the PR instead of
+    from `main`; allowing the event for every workflow, which would remove GitHub's protection from later ones too.
+  - **Keep in step**: the policy names the file by its path and lists every event it may use. Renaming `board.yml` or
+    adding a trigger needs the developer to change the policy first, or the run is blocked.
 
 ## D-088: The opsagent-sdlc plugin
 - **Decided**: developer, 2026-12-21. **Status**: Accepted. History: proposed the same day, after the developer asked
