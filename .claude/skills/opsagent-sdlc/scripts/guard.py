@@ -515,6 +515,10 @@ def check_web(name, args):
     return None
 
 
+def bot_signed_in():
+    return None
+
+
 def main():
     try:
         call = json.loads(sys.stdin.buffer.read().decode("utf-8"))

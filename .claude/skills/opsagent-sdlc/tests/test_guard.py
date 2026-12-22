@@ -3,11 +3,13 @@
 Almost every case calls `guard.check()` directly, because starting Python once per case is slow. The last section
 runs the real hook command from hooks.json a few times, the way Claude Code does.
 """
+import io
 import json
 import os
 import shutil
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -89,6 +91,18 @@ BLOCKED_EVEN_AS_BOT = {
         "git reset HEAD~2",
         "git filter-branch --all",
         "gh pr update-branch 5 --rebase",
+    ],
+    "git-identity": [
+        "git config user.name OFF-rtk-bot",
+        "git config user.email 'a@b.c'",
+        "git config --local User.Name x",
+        "git config --global user.name x",
+        "git config --unset user.name",
+        "git config --replace-all user.email x",
+        "git config set user.name x",
+        "git config unset --local user.email",
+        "git -C /e/OpsAgent config user.name x",
+        "git config --file x.txt user.name x",
     ],
     "settings": [
         "gh repo edit --visibility private",
@@ -231,6 +245,14 @@ def test_direct_calls_to_the_github_api():
     "git push /tmp/throwaway.git main",
     "git stash push -u -m wip",
     "git config --get push.default",
+    "git config user.name",
+    "git config --get user.email",
+    "git config --get user.name OFF",
+    "git config get user.name",
+    "git config --list --show-origin",
+    "git config core.autocrlf input",
+    "git config set init.defaultBranch main",
+    "git commit -m 'git config user.name x'",
     "echo gh pr merge 5",
     "grep -rn 'gh pr merge' .claude",
     "uv run --with pytest pytest .claude/skills/opsagent-sdlc/tests",
@@ -327,6 +349,55 @@ def test_a_block_never_repeats_a_token():
     assert "ghp_secret" not in str(guard.check("GH_TOKEN=ghp_secret gh issue close ghp_secret"))
 
 
+# --- Is the bot signed in? --------------------------------------------------------------------------------------------
+
+def run_main(monkeypatch, command, signed_in, tool="Bash"):
+    """The guard's exit code, and how often it asked gh for the bot's login."""
+    asked = []
+    monkeypatch.setattr(guard, "bot_signed_in", lambda: asked.append(1) or signed_in)
+    monkeypatch.setattr(guard.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(call(tool, command).encode())))
+    return guard.main(), len(asked)
+
+
+def test_a_write_as_the_bot_is_blocked_when_the_bot_is_signed_out(monkeypatch, capsys):
+    """gh ignores an empty GH_TOKEN and would write as the developer."""
+    write = "gh issue comment 3 --body hi"
+    assert run_main(monkeypatch, BOT + write, signed_in=False) == (2, 1)
+    assert "signed in" in capsys.readouterr().err
+    assert run_main(monkeypatch, "export " + BOT + "&& " + write, signed_in=False) == (2, 1)
+    assert run_main(monkeypatch, PS_BOT + write, signed_in=False, tool="PowerShell") == (2, 1)
+    assert run_main(monkeypatch, BOT + write, signed_in=True) == (0, 1)
+
+
+def test_other_commands_do_not_wait_for_that_check(monkeypatch):
+    assert run_main(monkeypatch, "gh issue view 3", signed_in=False) == (0, 0)
+    assert run_main(monkeypatch, f"git push {URL} 3-x", signed_in=False) == (0, 0)
+    assert run_main(monkeypatch, BOT + "gh pr merge 5", signed_in=False) == (2, 0)
+
+
+@pytest.mark.parametrize("code, printed, want", [(0, "gho_fake\n", True), (0, "\n", False), (1, "", False)])
+def test_signed_in_means_gh_has_a_login_for_the_bot(monkeypatch, capsys, code, printed, want):
+    def fake_run(args, **options):
+        assert args == ["gh", "auth", "token", "--user", "OFF-rtk-bot"]
+        assert not {"GH_TOKEN", "GITHUB_TOKEN"} & {k.upper() for k in options["env"]}
+        return SimpleNamespace(returncode=code, stdout=printed)
+
+    monkeypatch.setenv("GH_TOKEN", "someone-else")
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    assert guard.bot_signed_in() is want
+    captured = capsys.readouterr()
+    assert "gho_fake" not in captured.out + captured.err
+
+
+@pytest.mark.parametrize("error", [FileNotFoundError(), subprocess.TimeoutExpired("gh", 1)])
+def test_a_login_that_cannot_be_checked_counts_as_signed_out(monkeypatch, error):
+    def failing(*args, **options):
+        raise error
+
+    monkeypatch.setattr(subprocess, "run", failing)
+    assert guard.bot_signed_in() is False
+
+
 # --- The real hook, as Claude Code runs it ----------------------------------------------------------------------------
 
 def git_bash():
@@ -369,8 +440,8 @@ def test_hook_lets_ordinary_commands_through():
 
 def test_the_shell_filter_sends_every_git_rule_to_python():
     """guard.sh skips Python for speed, so a git command that guard.py blocks must never be skipped."""
-    commands = [*BLOCKED_EVEN_AS_BOT["history"], "git push", "git push origin main", "git push --force origin 3-x",
-                'git "$@"', "Git $x"]
+    commands = [*BLOCKED_EVEN_AS_BOT["history"], *BLOCKED_EVEN_AS_BOT["git-identity"], "git push",
+                "git push origin main", "git push --force origin 3-x", 'git "$@"', "Git $x"]
     commands = [c for c in commands if "gh" not in c]
     assert all(rule(c) for c in commands)
     script = 'python() { cat >/dev/null; echo sent; }; while read -r line; do (printf %s "$line" | . "$FILTER"); done'
