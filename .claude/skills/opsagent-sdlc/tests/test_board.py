@@ -136,3 +136,10 @@ def test_a_token_in_the_environment_cannot_hide_the_active_account(monkeypatch):
     monkeypatch.setenv("GITHUB_TOKEN", "someone-else")
     assert not {"GH_TOKEN", "GITHUB_TOKEN"} & set(board.environment(None))
     assert board.environment(TOKEN)["GH_TOKEN"] == TOKEN
+
+
+def test_show_counts_the_issues_of_each_status_and_skips_empty_ones(gh, capsys):
+    gh()
+    assert board.main(["show"]) == 0
+    headings = [line for line in capsys.readouterr().out.splitlines() if not line.startswith(" ")]
+    assert headings == ["Todo (1)", "In progress (1)", "QA (1)"]
