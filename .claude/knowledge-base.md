@@ -1,6 +1,6 @@
 # Knowledge base: OpsAgent (working name)
 
-Last updated: 2026-12-18. Nothing is built yet; this is the starting context from the planning
+Last updated: 2026-12-22. Nothing is built yet; this is the starting context from the planning
 conversation. If code and this file disagree, the code wins: fix this file in the same PR.
 
 ## What it is
@@ -69,7 +69,7 @@ ticket compared with a human; time to first response and to resolution.
 ## Where things live
 | What | Where |
 |---|---|
-| Repository (local) | `E:\OpsAgent` (git, branch `main`, no remote yet) |
+| Repository (local) | `E:\OpsAgent` (git; on GitHub: `OFF-rtk/OpsAgent`) |
 | Agent guide | `.claude/CLAUDE.md` |
 | Way of working | `.claude/sdlc.md` |
 | Decisions | `.claude/decisions.md` |
@@ -82,7 +82,8 @@ ticket compared with a human; time to first response and to resolution.
 ## Accounts and git
 - GitHub: personal account **OFF-rtk** via SSH host alias `github-offrtk`
   (`git@github-offrtk:OFF-rtk/<repo>.git`). Plain `github.com` is the work account: never use it here.
-- This repository's local git config sets the developer's personal commit identity.
+- Agents push and commit as OFF-rtk-bot instead (`sdlc.md` → Identities, D-085).
+- This repository's local git config sets the developer's personal commit identity. Agents leave it unchanged.
 
 ## Status
 - Done: folder, git repo, `.claude` methodology files, templates.

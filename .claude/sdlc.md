@@ -11,7 +11,7 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
                                                                                    │
                      ┌─────────────────────────────────────────────────────────────┘
                      ▼
-   per issue: branch ──► tests first ──► implement ──► converge ──► Playwright/CI ──► PR ──► developer QA
+   per issue: branch ──► tests first ──► implement ──► converge ──► draft PR ──► Playwright/CI ──► developer QA
               ──► approve + merge ──► production verification ──► close
 ```
 
@@ -121,8 +121,9 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 - **Agents work as the machine account `OFF-rtk-bot`**, never as OFF-rtk, so the developer can approve their PRs.
   - `gh`: the developer's active account stays OFF-rtk. Agents run each `gh` write with the bot's login:
     `GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh ...` (Git Bash). The token is never printed or stored.
-  - Commits in an agent's worktree: `git config user.name "OFF-rtk-bot"` and
-    `git config user.email "371787375+OFF-rtk-bot@users.noreply.github.com"` (GitHub's private address).
+  - Commits: `git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.noreply.github.com" commit`
+    (GitHub's private address). Not `git config user.name ...`: worktrees share one config file, so that would also
+    change the developer's identity in the main folder.
   - Push through the bot's SSH host: `git push git@github-offrtk-bot:OFF-rtk/OpsAgent.git <branch>`.
 - Exception: the housekeeping session works as OFF-rtk for issues, labels, milestones and the board (the board is
   owned by OFF-rtk). It never opens PRs.
