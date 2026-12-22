@@ -89,6 +89,11 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-081 | Quality tools: uv, pytest, Playwright, Ruff, Pyright, import-linter, GitHub Actions; our own records instead of a tracing service | Accepted |
 | D-082 | Budget: about 2,000 rupees over two months plus $4.80 of Claude credit; free plans day to day, one $10 OpenRouter purchase for every paid run, a demo link under about 100 rupees a month | Accepted |
 | D-083 | Channel: customers write in the helpdesk's chat window (Intercom); replaces D-019's email | Accepted |
+| D-084 | Repository public; main protected: PRs only, 1 approval, no bypass, admins included | Accepted |
+| D-085 | Agents work as a machine account; OFF-rtk answers, reviews, approves and merges | Accepted |
+| D-086 | GitHub board: Todo, In progress, Needs input, Testing, QA, Production verification, Done | Accepted |
+| D-087 | Board automation: agents move their steps, Actions moves the developer's events, built-ins add and close | Accepted |
+| D-088 | opsagent-sdlc: our own plugin in the repository, adapted from sdlc-core, GitHub-native | Accepted |
 
 ---
 
@@ -1118,3 +1123,103 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   email helpdesk. In the chat window, the signed-in demo customer is known from the fake startup app.
 - **Rejected**: keeping email with Jira Service Management (sends email, but is built for internal IT help; stays
   the backup); building our own chat box (D-019's reasons still hold).
+
+## D-084: Repository public, main protected
+- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (2026-12-21, from the developer's SDLC inputs).
+- **Decision**: the repository becomes **public**, and `main` gets a protection rule: changes only through a pull
+  request; at least 1 approving review; an approval is dismissed when new commits are pushed; every review conversation
+  resolved before merging; no force-push and no deleting `main`; **"Do not allow bypassing"** on, so the rule binds the
+  developer's own admin account too. Required checks (CI) are added once the first CI job exists.
+- **Why public**: on GitHub Free, protected branches work only on public repositories (Pro adds them for private ones,
+  GitHub plans page, read 2026-12-21). The project is a portfolio piece and is meant to be seen; nothing secret is
+  committed (D-081 secret scanner, `.gitignore`). Public repositories also get free GitHub Actions minutes on standard
+  runners.
+- **Who does it**: the developer (changing visibility and branch protection is theirs, `.claude/CLAUDE.md`). Done
+  2026-12-21: public, protection checked by API (1 approval, stale approvals dismissed, admins included,
+  conversations resolved, no force-push, no deletion). The first commit was re-authored with the developer's
+  GitHub private address before going public.
+- **Rejected**: GitHub Pro (about $4 a month, outside D-082); staying private with the rule written down only (nothing
+  stops a push to `main`).
+
+## D-085: A machine account for the agents
+- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (2026-12-21).
+- **Decision**: agent sessions work on GitHub as a separate **machine account** (for example `OFF-rtk-bot`), a
+  collaborator with write access. It opens the PRs, comments, moves board cards and assigns. The developer's account
+  **OFF-rtk** answers questions, reviews, approves and merges.
+- **Why**: GitHub does not let a PR's author approve it ("Pull request authors cannot approve their own pull
+  requests"), so if agents opened PRs as OFF-rtk, the required approval (D-084) could never be given. GitHub's terms
+  allow one free machine account beside a free personal account, used only for automated tasks, with the owner
+  responsible for it.
+- **Setup by the developer**: create the account (own email), add it as a collaborator, give it an SSH key under its own
+  host name (`github-offrtk-bot`) and sign it in to `gh`. Agents never merge (hard rule); GitHub cannot stop a writer
+  merging an approved PR on a personal repository, so the rule is the guard there.
+- **Rejected**: a GitHub App (GitHub documents app access to projects only for organizations; more setup: private key,
+  installation tokens); no required approval (the developer wants it enforced).
+
+## D-086: The board
+- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (2026-12-21).
+- **Decision**: one GitHub Project (board view) owned by OFF-rtk, every issue on it, with a Status field:
+  **Todo → In progress → Needs input → Testing → QA → Production verification → Done**.
+
+  | Status | Meaning | Moved there by | Assigned to |
+  |---|---|---|---|
+  | Todo | Issue written, in a milestone | auto-add | nobody |
+  | In progress | An agent session is working on it | the agent | the machine account |
+  | Needs input | The agent asked a question on the issue (label `needs-input`) | the agent | OFF-rtk |
+  | Testing | Code done; the agent runs the tests, Playwright included, on a draft PR | the agent | the machine account |
+  | QA | PR ready for review, checks green, review requested | the agent | OFF-rtk |
+  | Production verification | PR merged; the developer checks it where it runs | automation, on merge | OFF-rtk |
+  | Done | The developer confirmed it and closed the issue | built-in, on close | - |
+
+  Back moves: the developer's answer on a `needs-input` issue sends it back to In progress; "changes requested" on
+  review sends it back to In progress.
+- **Where Production verification happens**: until the hosted demo is online, in a **production-like local run**:
+  the same container images that would be deployed (D-067), built from `main` after the merge, with production
+  settings (no reload-on-save, no debug pages, its own database), and Intercom reaching it through a tunnel. Once the
+  hosted demo exists (D-080: Vercel, Fly.io, Neon), `main` deploys there after each merge and that becomes the place
+  to verify. Not caught locally: the hosts' own networking, sleep and limits; the hosting milestone exists to catch
+  those. Rejected: Render's free plan (no background workers, sleeps; D-080); putting the hosted demo up before there
+  is anything to show (spends free hours and the Fly card for nothing).
+- **Rejected**: a board inside our own repo files (nobody sees it on GitHub); GitHub's default 3 columns (no place for
+  questions, testing or the developer's checks).
+
+## D-087: Board automation
+- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (2026-12-21).
+- **Decision**: agents move their own steps with `gh project item-edit`. A GitHub Actions workflow handles the
+  developer's events: answer on a `needs-input` issue → In progress; changes requested → In progress; PR merged →
+  Production verification. GitHub's built-in workflows: auto-add every issue (GitHub Free allows one auto-add rule),
+  and item closed → Done. The built-in "PR merged → Done" is turned **off**, since merging leads to Production
+  verification.
+- **Why**: the built-in workflows can only be switched on in GitHub's web page, and they cover only add, close and
+  merge. Actions' own token cannot reach a user's project, so the workflow needs a token with `repo` and `project`
+  scopes, made by the developer on the machine account and stored as a repository secret (never seen by Claude).
+- **Rejected**: everything in Actions (agents already know when they change step; fewer moving parts); everything by
+  hand (the developer's moves would be forgotten).
+
+## D-088: The opsagent-sdlc plugin
+- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: proposed the same day, after the developer asked
+  for a plugin like sdlc-core, made for OpsAgent.
+- **Decision**: a plugin **opsagent-sdlc** inside this repository at `.claude/skills/opsagent-sdlc/` (its own
+  `.claude-plugin/plugin.json`, `skills/`, `hooks/`, `scripts/`, `core/`). Claude Code loads a plugin placed there for
+  everyone who opens the repository, with no marketplace and no install step (Claude Code plugin docs, read
+  2026-12-21); sessions must start at the repository root. Its skills are called as `/opsagent-sdlc:<skill>`.
+- **Taken from sdlc-core, adapted**: the constitution's articles (spec first, resolve from evidence, trace before
+  plan, test first, simplicity, humans start and accept with listed hard stops); the templates; the stage skills;
+  the citation-check script; a guard hook.
+- **Changed for OpsAgent**: state lives on GitHub (board, issues, PRs), not in local state files; agents push feature
+  branches and open PRs as OFF-rtk-bot (sdlc-core pushes nothing); a question becomes an issue comment and the Needs
+  input column, not a local hold; the guard blocks merging, pushing to `main`, force-pushing, changing repository
+  settings and writing as anyone but the bot (sdlc-core's guard blocks every GitHub write); commits keep the
+  environment's attribution lines (sdlc-core drops them).
+- **Dropped**: cloud triage routines and the preparation step (issues come from our own milestone plans); the
+  multi-project layer and the machine-only config.
+- **Settled with it** (developer, 2026-12-21):
+  1. **Spec per milestone.** The milestone gets the spec and plan; each issue gets a code trace, tasks and tests.
+     Rejected: a full spec per issue (sdlc-core's way; heavy for small issues that share one milestone spec).
+  2. **The green light is the developer's approval of a milestone's plan.** Agents then pick up its Todo issues on
+     their own. Rejected: a green light per issue (more control, slower; the developer reviews every PR anyway).
+  3. **At most 2 issue sessions at once** to start, so the QA queue stays short and free model limits hold. Raised
+     later by the developer if it works.
+- **Rejected**: plain project skills in `.claude/skills/<name>/` (works, but no single versioned unit and no plugin
+  hook root); a marketplace in the repository with `enabledPlugins` (needs an install on each machine; relative
+  directory paths in settings are not documented); keeping sdlc-core itself (built for another project's limits).

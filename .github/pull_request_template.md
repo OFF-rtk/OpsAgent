@@ -1,4 +1,4 @@
-Closes #<!-- issue number -->
+Part of #<!-- issue number. Not "Closes": the developer closes the issue after production verification. -->
 
 ## What changed
 <!-- One short paragraph, plain language. -->

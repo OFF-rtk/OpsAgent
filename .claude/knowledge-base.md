@@ -91,7 +91,9 @@ ticket compared with a human; time to first response and to resolution.
 - The system spec is clarified (`specs/000-system/spec.md`). The design is approved (`docs/architecture/system-design.md`).
 - Now (2026-12-21): the stack is accepted (D-075 to D-082; D-010 closed). Customers write in the helpdesk's chat
   window (D-083, replaces D-019's email). Budget: D-082; no paid purchase before 30 December 2026.
-- Next: GitHub setup (needs the developer's yes: creating the repository and the first push), then the first
-  milestone's spec, plan and issues. Its first task: one real Intercom message in, one reply out (D-079).
-- **STOP before development** (developer, 2026-12-20): do not start implementing the first issue. The developer
-  has inputs on the SDLC (`sdlc.md`) to give first. Remove this line once they are agreed and written there.
+- GitHub is set up (2026-12-21): `OFF-rtk/OpsAgent` is public, `main` is protected (D-084), the machine account
+  OFF-rtk-bot does the agents' GitHub work (D-085), and the board is https://github.com/users/OFF-rtk/projects/1
+  (D-086, D-087). The developer's SDLC inputs are in `sdlc.md` and D-084 to D-088.
+- Next: milestone 0, the working method itself (`specs/001-working-method/plan.md`): record the decisions, the board
+  automation, and the opsagent-sdlc plugin (D-088). Then milestone 1, the walking skeleton; its first task: one real
+  Intercom message in, one reply out (D-079).
