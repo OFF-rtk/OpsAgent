@@ -1,7 +1,7 @@
 # Knowledge base: OpsAgent (working name)
 
-Last updated: 2026-12-22. Nothing is built yet; this is the starting context from the planning
-conversation. If code and this file disagree, the code wins: fix this file in the same PR.
+Last updated: 2026-12-23. The working method is built (milestone 0); the product itself is not started.
+If code and this file disagree, the code wins: fix this file in the same PR.
 
 ## What it is
 An AI operations agent for SaaS customer support. A startup connects it to their support inbox and
@@ -76,8 +76,9 @@ ticket compared with a human; time to first response and to resolution.
 | Our plugin: skills, constitution, guard hook, board helper, citation check | `.claude/skills/opsagent-sdlc/` |
 | Spec templates (adapted from GitHub Spec Kit, MIT licence beside them) | `.claude/skills/opsagent-sdlc/core/templates/` |
 | Milestone specs and plans | `specs/<NNN-name>/` |
+| Roadmap: the draft order of the milestones, with the user stories each one finishes | `specs/roadmap.md` |
 | An issue's code trace and tasks | `specs/<NNN-name>/issues/<issue>-<slug>/` |
-| Architecture | `docs/architecture/` |
+| Architecture; where its facts and patterns come from | `docs/architecture/`, `docs/architecture/sources.md` |
 | System design study path and topic logs (developer's learning, improvement points) | `docs/learning/system-design-study.md` |
 | PR template | `.github/pull_request_template.md` |
 
@@ -99,4 +100,5 @@ ticket compared with a human; time to first response and to resolution.
   (D-086, D-087). The developer's SDLC inputs are in `sdlc.md` and D-084 to D-088.
 - Milestone 0, the working method itself (`specs/001-working-method/plan.md`): the decisions, the board automation and
   the opsagent-sdlc plugin (D-088) are built; its skills came last.
-- Next: milestone 1, the walking skeleton; its first task: one real Intercom message in, one reply out (D-079).
+- Now (2026-12-23): milestone 1, the walking skeleton (`specs/002-walking-skeleton/`): one Intercom message in, one fixed
+  reply out, no model yet (D-090). What follows is in `specs/roadmap.md`, a draft order.
