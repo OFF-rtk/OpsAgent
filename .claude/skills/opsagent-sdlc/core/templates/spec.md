@@ -1,8 +1,8 @@
 # Feature Specification: [FEATURE NAME]
 
-**Issue**: [owner/repo#N, link] | **Feature Branch**: `[branch]` | **Base commit**: `[sha]`
+**Milestone**: [number and title, link] | **Feature Branch**: `[branch]` | **Base commit**: `[sha]`
 **Created**: [DATE] | **Status**: Draft
-**Input**: `intake.md` and the issue thread (read [DATE])
+**Input**: the milestone's goal and the developer's answers (read [DATE])
 
 <!--
   What and why only. No technologies, files, functions or code structure (core Article I).

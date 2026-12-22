@@ -10,7 +10,7 @@
   - Cite real paths only. The citation script checks every path:line in this file, comments included.
   - Every heading below is required. Write "none" when a section has nothing.
   - Keep bullets directly under each heading (no sub-headings), one claim per bullet.
-  - Checked by: python -I <kitRoot>/scripts/check_citations.py research.md --repo <worktree>
+  - Checked by: python -I .claude/skills/opsagent-sdlc/scripts/check_citations.py <research.md> --repo .
 -->
 
 ## Scope traced

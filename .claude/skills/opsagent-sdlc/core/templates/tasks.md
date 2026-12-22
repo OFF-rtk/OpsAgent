@@ -70,14 +70,14 @@ scenario it proves; each must fail for the spec's reason before its implementati
 
 ## Phase N: Checks
 
-- [ ] T0NN Run the project's checks and record the results in evidence.md (constitution: project checks)
+- [ ] T0NN Run the project's checks and record the results in the PR
 
 ---
 
 ## Dependencies & Execution Order
 
 - Setup → Foundational → stories in priority order → Checks
-- Within a story: tests (failing) → implementation → tests green → local commit
+- Within a story: tests (failing) → implementation → tests green → commit
 - [Story or task dependencies that break independence, if any, and why]
 
 ## Coverage

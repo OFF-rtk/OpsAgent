@@ -73,7 +73,8 @@ ticket compared with a human; time to first response and to resolution.
 | Agent guide | `.claude/CLAUDE.md` |
 | Way of working | `.claude/sdlc.md` |
 | Decisions | `.claude/decisions.md` |
-| Spec templates (from the developer's sdlc-core kit) | `.specify/templates/` |
+| Our plugin: constitution, guard hook, board helper, citation check | `.claude/skills/opsagent-sdlc/` |
+| Spec templates (adapted from GitHub Spec Kit, MIT licence beside them) | `.claude/skills/opsagent-sdlc/core/templates/` |
 | Milestone specs | `specs/<NNN-name>/` |
 | Architecture | `docs/architecture/` |
 | System design study path and topic logs (developer's learning, improvement points) | `docs/learning/system-design-study.md` |

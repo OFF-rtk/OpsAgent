@@ -1,6 +1,6 @@
 # Hand-off Report: [FEATURE NAME]
 
-**Issue**: [owner/repo#N] | **Branch**: `[branch]` (local only, not pushed)
+**Issue**: [owner/repo#N] | **Branch**: `[branch]` | **PR**: [link]
 **Base commit**: `[sha]` ([base branch], [date]) | **Head commit**: `[sha]` | **Date**: [DATE]
 
 ## How to test it
@@ -59,25 +59,22 @@
 
 ## Checked by the developer
 
-<!-- Everything the agent could not access or run itself, handed over in for-developer/: one row per
-     item, with its result and date (core Article IX, "No access"). -->
+<!-- Everything the agent could not access or run itself, handed over in an issue or PR comment: one
+     row per item, with its result and date (core Article IX). -->
 
-| Item | File | Result | Date |
+| Item | Steps | Result | Date |
 |---|---|---|---|
-| [what it proves] | `for-developer/01-….sql` | [pass: figures] | [date] |
+| [what it proves] | [link to the comment] | [pass: figures] | [date] |
 
 ## Known limits
 
-<!-- Only limitations the developer declared (evidence.md "Accepted limitations"): what, why it can't
-     be checked, declared by whom and when. Plus open non-blocking questions. The agent never puts an
-     item here on its own. -->
+<!-- What this change does not do, and what was not checked and why. Plus open non-blocking questions. -->
 
 - [...]
 
 ## Review notes
 
 <!-- What the developer should look at first, decisions made along the way (with where they were
-     recorded), and anything that surprised the trace. Pushing and the pull request are the
-     developer's. -->
+     recorded), and anything that surprised the trace. -->
 
 - [...]

@@ -1155,6 +1155,10 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   merging an approved PR on a personal repository, so the rule is the guard there.
 - **Rejected**: a GitHub App (GitHub documents app access to projects only for organizations; more setup: private key,
   installation tokens); no required approval (the developer wants it enforced).
+- **Note, 2026-12-22** (developer's answer): every agent session writes to GitHub as the machine account, **with no
+  exceptions**. `sdlc.md` and the milestone 0 plan had let the housekeeping session work on issues and the board as
+  OFF-rtk; that is removed. Why: the bot has already moved cards and assigned issues without trouble, so the exception
+  is not needed, and with one rule for all, the guard can block any agent write that is not the bot's.
 
 ## D-086: The board
 - **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (2026-12-21).
