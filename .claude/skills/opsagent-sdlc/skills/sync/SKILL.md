@@ -38,8 +38,10 @@ Only repairs, each named in the report: a card the automation left behind, or a 
    For each open PR, also its review comments (`fix`, step 1). Then list the app's sessions and match each to an issue by
    its number.
 2. **Compare the board with the facts**: a merged PR whose card is not in Production verification; an answered question
-   still in Needs input; a failed "Board" run; a card with no status. Repair the card as the bot, and report it.
+   still in Needs input; a failed "Board" run; an open issue with no card or no status. Repair the card as the bot, and
+   report it.
    ```bash
+   GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh project item-add 1 --owner OFF-rtk --url <issue link>
    python .claude/skills/opsagent-sdlc/scripts/board.py move <N> "Todo"
    ```
 3. **Report**, short, with links:

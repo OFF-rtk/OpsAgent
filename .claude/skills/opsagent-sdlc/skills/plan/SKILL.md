@@ -17,7 +17,8 @@ Rules: `core/constitution.md` and `.claude/sdlc.md` (steps 5 and 6). Read both f
 - After the approval: one GitHub issue per part, in the milestone, in Todo.
 
 ## Board moves
-New issues land in Todo. The built-in rule adds the card; whoever creates the issue checks its status.
+No card → Todo, for each new issue. GitHub does not do this by itself here (D-087, note), so whoever creates the issue
+adds its card and sets the status.
 
 ## Hard stops
 - **The developer's approval.** It is the green light for every issue of the milestone (D-088), so nothing is created or
@@ -53,12 +54,8 @@ New issues land in Todo. The built-in rule adds the card; whoever creates the is
    ```bash
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh label create "<label>" --repo OFF-rtk/OpsAgent --description "<meaning>"
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh issue create --repo OFF-rtk/OpsAgent --title "<title>" --milestone "<name>" --label "<labels>" --body-file <file>
-   python .claude/skills/opsagent-sdlc/scripts/board.py show
-   ```
-   Every new issue must be under Todo. If one has no status, move it; if it has no card, add it first:
-   ```bash
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh project item-add 1 --owner OFF-rtk --url <issue link>
    python .claude/skills/opsagent-sdlc/scripts/board.py move <N> "Todo"
    ```
-   Then write the real issue numbers into the plan.
+   At the end, `board.py show` must list every new issue under Todo. Then write the real issue numbers into the plan.
 10. **Hand over to `sync`**, which starts the first issue.

@@ -37,10 +37,11 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    ```bash
    python -I .claude/skills/opsagent-sdlc/scripts/check_citations.py <research.md> --repo .
    ```
+   It only proves that the lines exist. Open each cited line again and check that it says what you claim.
 2. **Tasks**, from `core/templates/tasks.md`: for every acceptance criterion a test task, then the task that makes it
-   pass. Drop template parts that do not apply. A criterion no test can check says how it is checked instead.
+   pass. Drop template parts that do not apply. No spec? Call the issue's criteria AC1, AC2. A criterion no test can check says how it is checked instead.
 3. **Tests first.** Write them, run them, and see each fail for the right reason: the missing behaviour, not a typo or a
-   missing import. Commit them alone. That commit is the proof in the PR.
+   missing import. Commit them, with the trace and tasks, before any code. That commit is the proof in the PR.
 4. **Implement** the smallest change that passes. Never weaken a committed test; `git diff <tests commit> -- <test files>`
    may show additions only.
 5. **Compare** the whole diff with the issue, spec, plan and constitution. Something missing, half done, contradicting or
@@ -61,8 +62,14 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    gh pr view <PR> --repo OFF-rtk/OpsAgent --json closingIssuesReferences --jq '.closingIssuesReferences[].number'
    git log --format=%B FETCH_HEAD..HEAD | grep -iE '\b(close|fix|resolve)(s|d|es|ed)?:? +[^ ]*#[0-9]'
    ```
-8. **Test it for real**, and write each check, its command and its result in the PR. A check that did not run is listed
-   as not run, with the reason; never as passed.
+8. **Test it for real**, and write each check, its command and its result in the PR's text. A check that did not run is
+   listed as not run, with the reason; never as passed.
+   ```bash
+   uv run --with pytest pytest .claude/skills/opsagent-sdlc/tests .github/scripts
+   GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh pr edit <PR> --repo OFF-rtk/OpsAgent --body-file <file>
+   ```
+   Name folders that start with a dot, as here: pytest skips them otherwise. No `uv` on the PC? Install it in a throwaway
+   `python -m venv` outside the repository.
 
    | Check | Needed when | Until it exists |
    |---|---|---|

@@ -92,7 +92,7 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 
 | Status | Meaning | Moved there by | Assigned to |
 |---|---|---|---|
-| Todo | Issue written, in a milestone | built-in auto-add | nobody |
+| Todo | Issue written, in a milestone | the agent that creates the issue | nobody |
 | In progress | An agent session is working on it | the agent | OFF-rtk-bot |
 | Needs input | The agent asked a question in an issue comment and added `needs-input` | the agent | OFF-rtk |
 | Testing | Code done; draft PR; the agent runs the tests, Playwright included | the agent | OFF-rtk-bot |

@@ -1211,6 +1211,10 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
     from `main`; allowing the event for every workflow, which would remove GitHub's protection from later ones too.
   - **Keep in step**: the policy names the file by its path and lists every event it may use. Renaming `board.yml` or
     adding a trigger needs the developer to change the policy first, or the run is blocked.
+- **Note, 2026-12-22** (seen in issue 4's dry run): the built-in auto-add is on, but it has not added any issue the bot
+  created. Issue 15 had no card after 85 seconds, and the history of issues 7, 9, 11 and 13 shows the bot adding each
+  card itself. The cause is not known. "Item added to project", which would set the status, is off. So the agent that
+  creates an issue also adds its card and sets Todo (the `plan` skill); `sync` repairs what was missed.
 
 ## D-088: The opsagent-sdlc plugin
 - **Decided**: developer, 2026-12-21. **Status**: Accepted. History: proposed the same day, after the developer asked
