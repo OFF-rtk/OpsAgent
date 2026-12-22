@@ -94,7 +94,7 @@ Source: `sdlc.md` (Sessions, Gates), D-085, D-086, D-088.
   5. something it cannot reach, run or check itself, such as an account, a device or a production setting;
   6. an action only the developer may take (Article X);
   7. the hand-over for QA.
-- To stop, it writes **one** issue or PR comment with every question, each with a recommended answer; adds
+- To stop, it writes **one** comment on the issue with every question, each with a recommended answer; adds
   `needs-input`; assigns OFF-rtk; and moves the card to **Needs input**.
 - For something it cannot check, the comment gives the exact steps and what a pass looks like. The agent never quietly
   skips a check: the PR says what was not checked and why.
