@@ -62,6 +62,7 @@ def test_frontmatter_names_the_skill_and_says_when_to_use_it(name):
     assert set(fields) == {"name", "description"}
     assert fields["name"] == name
     assert "Use when" in fields["description"]
+    assert ": " not in fields["description"], "a colon and a space end a plain YAML value"
     assert len(fields["description"]) <= 600
 
 
@@ -85,9 +86,9 @@ def test_a_skill_points_to_the_shared_rules(name):
 @pytest.mark.parametrize("name", SKILLS)
 def test_every_file_a_skill_names_exists(name):
     text = text_of(name)
-    paths = set(re.findall(r"(?<![\w/<>])(?:\.claude|\.github|docs|specs)/[\w./-]*\w(?![\w<*/])", text))
+    paths = set(re.findall(r"(?<![\w/<>])(?:\.claude|\.github|docs|specs)/[\w./-]*[\w/](?![\w<*/-])", text))
     paths |= {f".claude/skills/opsagent-sdlc/{p}" for p in
-              re.findall(r"(?<![\w/])(?:core|scripts|hooks)/[\w./-]*\w(?![\w<*/])", text)}
+              re.findall(r"(?<![\w/])(?:core|scripts|hooks)/[\w./-]*[\w/](?![\w<*/-])", text)}
     links = [link for link in re.findall(r"\]\(([^)#]+)", text) if "://" not in link]
     missing = [p for p in paths if not (ROOT / p).exists()]
     missing += [link for link in links if not (PLUGIN / "skills" / name / link).exists()]

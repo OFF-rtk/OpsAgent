@@ -57,7 +57,7 @@
 
 ## Project Structure
 
-### Documentation (this feature)
+### Documentation (this milestone)
 
 ```text
 specs/[NNN-name]/
@@ -68,7 +68,9 @@ specs/[NNN-name]/
 ├── data-model.md    plan, only if relevant
 ├── contracts/       plan, only if relevant
 ├── quickstart.md    plan, only if relevant
-└── tasks.md         tasks, converge (append-only)
+└── issues/<issue>-<slug>/
+    ├── research.md  run: trace brief, when existing code changes
+    └── tasks.md     run: tasks (append-only)
 ```
 
 ### Source Code (files this change touches)
@@ -76,6 +78,22 @@ specs/[NNN-name]/
 ```text
 [real paths only: files created or edited, and tests]
 ```
+
+## Issues
+
+<!-- The first issue puts this plan, the spec, the decisions and the diagram on `main`; the others depend on it.
+     Product code: a person can review the PR in about 30 minutes, or split the issue (D-089). -->
+
+| # | Issue | Serves | Depends on | Size |
+|---|---|---|---|---|
+| 1 | Record the spec and plan on `main` | - | - | docs only |
+
+### [N]. [Issue title]
+
+- **What**: [what and why]
+- **Acceptance**: [criteria a test can check, one "must not" among them]
+- **Production verification**: [what the developer checks after the merge]
+- **Labels**: `type:[...]`, `area:[...]`
 
 ## Risks
 
