@@ -21,7 +21,7 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
 - Agents propose milestones; the developer approves them before they are created.
 
 ### 2. Spec (per milestone): `specs/<NNN-name>/spec.md`
-- From `.specify/templates/spec.md`. **What and why only**: no technologies, files or code structure.
+- From `.claude/skills/opsagent-sdlc/core/templates/spec.md`. **What and why only**: no technologies, files or code structure.
 - Prioritised user stories with Given/When/Then scenarios (including "must not" outcomes),
   requirements `FR-###`, measurable success criteria `SC-###`, edge cases, assumptions, out of scope.
 - At most 3 `[NEEDS CLARIFICATION]` markers. Everything else becomes a labelled assumption.
