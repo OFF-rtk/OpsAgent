@@ -15,12 +15,13 @@ differs, they win.
 ## Outputs
 - A milestone the developer approved: a name, a goal in one paragraph, a "done when" that can be shown.
 - `specs/<NNN-name>/spec.md` (next free number) and `specs/<NNN-name>/checklists/requirements.md`, committed locally.
+- Nothing on GitHub: `plan` has the milestone created, with its issues, once the plan is approved.
 
 ## Board moves
 None. A milestone has no card; its issues get theirs in `plan`.
 
 ## Hard stops
-- **The developer's approval of the milestone**, before its spec is written or anything is created on GitHub.
+- **The developer's approval of the milestone**, in the chat, before its spec is written.
 - **A blocking question that no evidence settles.** No issue exists yet, so ask in the chat: all questions at once, each
   with a recommended answer.
 - **Something that contradicts an Accepted decision**: show both sides. Only the developer reverses a decision.
@@ -34,12 +35,8 @@ None. A milestone has no card; its issues get theirs in `plan`.
    - its size: about a week. Bigger means split it.
 
    End with one question: approve it? Change it until they say yes.
-3. **Create it on GitHub.** The planning session writes nothing there; the housekeeping session does (`sdlc.md`, Sessions).
-   Send it the exact text. It asks the developer for the yes itself, because a yes passed on does not count.
-   ```bash
-   GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh api repos/OFF-rtk/OpsAgent/milestones -f title="<name>" -f description="<goal and done when>"
-   ```
-   The spec does not wait for this.
+3. **After the yes, keep the approved name, goal and "done when"** word for word: they open the spec, and become the
+   milestone's text on GitHub later.
 4. **Write the spec** from `core/templates/spec.md`. What and why only. Include the "must not" outcomes: what a customer
    must never be able to make the agent do belongs in every spec that touches tickets or actions.
 5. **Settle the questions** (`sdlc.md`, step 3). Look at evidence first. Write each answer under Clarifications with its

@@ -1,5 +1,6 @@
 # Implementation Plan: [FEATURE NAME]
 
+**Status**: draft <!-- After the developer's yes: "approved by the developer, YYYY-MM-DD". Other sessions read this line. -->
 **Branch**: `[branch]` | **Base commit**: `[sha]` | **Date**: [DATE]
 **Spec**: `spec.md` | **Trace brief**: `research.md`
 

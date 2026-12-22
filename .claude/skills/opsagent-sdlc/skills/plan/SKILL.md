@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Turns a milestone's spec into a design the developer can approve - the plan, its decisions with what was rejected, a diagram, and the full text of every issue - and, after the approval, has the issues created on the board. Use when a milestone's spec is ready, or the developer asks for a plan, a design or the issues of a milestone.
+description: Turns a milestone's spec into a design the developer can approve - the plan, its decisions with what was rejected, a diagram, and the full text of every issue - and, after the approval, has the milestone and its issues created on GitHub. Use when a milestone's spec is ready, or the developer asks for a plan, a design or the issues of a milestone.
 ---
 
 # plan: the design, up to the developer's approval
@@ -14,7 +14,7 @@ Rules: `core/constitution.md` and `.claude/sdlc.md` (steps 5 and 6). Read both f
 ## Outputs
 - `specs/<NNN-name>/plan.md`, and `research.md` beside it when the design rests on existing code.
 - New entries in `.claude/decisions.md`; a diagram in `docs/architecture/`.
-- After the approval: one GitHub issue per part, in the milestone, in Todo.
+- After the approval: the GitHub milestone, and in it one issue per part, in Todo.
 
 ## Board moves
 No card → Todo, for each new issue. GitHub does not do this by itself here (D-087, note), so whoever creates the issue
@@ -47,10 +47,19 @@ adds its card and sets the status.
 7. **Present it** for a developer who is learning: what will be built in plain words, the diagram, each decision with your
    recommendation and what was rejected, the issues in order, and your assumptions. No list of questions: one, at the end.
    Do they approve the plan?
-8. **After the yes**: plan status "approved by the developer, <date>", its decisions **Accepted**, all committed locally as
-   the bot (`run` shows how).
-9. **Create the issues** through the housekeeping session, which asks the developer for its own yes. Per issue, with the
-   text in a file (a missing label is created first):
+8. **After the yes**, write the approval at the top of the plan, as `**Status**: approved by the developer, <date>`. Set its
+   decisions to **Accepted**. Commit all of it locally as the bot (`run` shows how).
+9. **Create the milestone, then its issues**, through the housekeeping session (`sdlc.md`, Sessions). Send it the local
+   branch, the milestone's folder and the approved texts. It checks the approval in the committed plan:
+   ```bash
+   git show <branch>:specs/<NNN-name>/plan.md
+   ```
+   No such status line: it stops and creates nothing. With it, it goes ahead and does not ask the developer again: the plan's
+   approval is the green light (D-088), and D-008 allows the rest. First the milestone:
+   ```bash
+   GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh api repos/OFF-rtk/OpsAgent/milestones -f title="<name>" -f description="<goal and done when>"
+   ```
+   Then each issue, with its text in a file (a missing label is created first):
    ```bash
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh label create "<label>" --repo OFF-rtk/OpsAgent --description "<meaning>"
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh issue create --repo OFF-rtk/OpsAgent --title "<title>" --milestone "<name>" --label "<labels>" --body-file <file>

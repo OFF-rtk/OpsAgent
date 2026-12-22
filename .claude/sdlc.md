@@ -18,7 +18,8 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
 ### 1. Milestone
 - A GitHub milestone with a one-paragraph goal and a definition of done that can be demonstrated.
 - Milestones are small enough to finish in about a week. The first is a walking skeleton that runs end to end.
-- Agents propose milestones; the developer approves them before they are created.
+- Agents propose milestones; the developer approves one before its spec is written. It is created on GitHub together
+  with its issues, after the plan's approval (step 6).
 
 ### 2. Spec (per milestone): `specs/<NNN-name>/spec.md`
 - From `.claude/skills/opsagent-sdlc/core/templates/spec.md`. **What and why only**: no technologies, files or
@@ -53,7 +54,8 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
   - acceptance criteria a test can check;
   - labels: `type:feature|fix|chore|docs|eval`, `area:<component>`; `needs-input` while waiting for the developer.
     Where an issue stands is the board's Status (below), not a label.
-- Agents may create issues once the developer has approved the plan.
+- Once the developer has approved the plan, agents create the milestone and its issues. The approval is the plan's
+  Status line; nobody asks for it a second time.
 - Each issue gets a code trace (how the code behaves today, cited `path:line`), tasks and tests; the spec and
   plan stay at milestone level (D-088). The trace and tasks live in `specs/<NNN>/issues/<issue>-<slug>/`.
 
@@ -157,7 +159,7 @@ QA, Production verification) and what the agents will do next. Then do it.
 
 ## GitHub permissions for agents (D-008)
 - **Allowed**: push feature branches; open and update PRs; create and edit issues, labels and milestones
-  (milestones only after the developer approves them); comment; assign; move board cards.
+  (milestones only after the developer approves their plan); comment; assign; move board cards.
 - **Never**: merge; push to `main`; force-push; delete branches others may use; change branch protection,
   secrets, settings, collaborators or visibility.
 - **Server-side enforcement** (set up by the developer 2026-12-21, D-084): `main` takes changes only through PRs with
