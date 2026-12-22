@@ -7,7 +7,8 @@ Read these before any work, in order:
 
 ## Hard rules
 - **Never merge, never push to `main`, never force-push, never rewrite pushed history, never change branch protection, secrets or repository settings.** Pushing feature branches, opening PRs, and creating or editing issues, labels and milestones on this project's repository is allowed (D-008).
-- **GitHub account:** this project belongs to the personal account **OFF-rtk**. Before any `gh` or `git push`, check `gh auth status` shows OFF-rtk as active and the remote uses the `github-offrtk` SSH host. If it shows the work account (2HMG-CC-Dev), stop and ask. Never use the work account here.
+- **GitHub accounts:** this project belongs to the personal account **OFF-rtk**. Agents do their GitHub work as the machine account **OFF-rtk-bot** (D-085; how, in [sdlc.md](sdlc.md) → Identities): the developer approves and merges as OFF-rtk, and GitHub does not let a PR's author approve it. Before any `gh` command or `git push`, check `gh auth status` shows OFF-rtk as the active account. If it shows the work account (2HMG-CC-Dev), stop and ask. Never use the work account here.
+- **Do not use the sdlc-core plugin here** (its skills, rules or guard): it belongs to a different project; OpsAgent only takes ideas from it.
 - **Creating the GitHub repository, making anything public, or adding collaborators** needs the developer's yes in chat first.
 - **Never guess.** An unknown that matters is a question for the developer. A reasonable default is written down as an assumption with its reason.
 - **The developer learns from every change.** Explain *why* in PR descriptions: what was chosen, what was rejected, what fails without it. Keep PRs small enough to review in one sitting.

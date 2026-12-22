@@ -1,7 +1,9 @@
 # Way of working: GitHub-driven SDLC, solo developer with agents
 
-Adapted from the developer's sdlc-core kit (modelled on GitHub Spec Kit), without its multi-person
-parts. GitHub is the source of truth for state. The developer reviews and merges every PR.
+Takes ideas from the developer's sdlc-core kit (modelled on GitHub Spec Kit) but does not use it: sdlc-core belongs
+to a different project, and its skills, rules and guard do not apply here. GitHub is the source of truth for state.
+Agents do the development, testing and GitHub housekeeping; the developer answers questions, reviews, QAs, merges and
+checks production (D-084 to D-087).
 
 ## The flow
 ```
@@ -9,7 +11,8 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
                                                                                    │
                      ┌─────────────────────────────────────────────────────────────┘
                      ▼
-   per issue: branch ──► tests first ──► implement ──► converge ──► PR ──► developer review ──► merge
+   per issue: branch ──► tests first ──► implement ──► converge ──► draft PR ──► Playwright/CI ──► developer QA
+              ──► approve + merge ──► production verification ──► close
 ```
 
 ### 1. Milestone
@@ -46,8 +49,11 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
   - one reviewable change (aim: reviewable in under 30 minutes);
   - links the spec requirements it serves (`FR-###`, `SC-###`);
   - acceptance criteria a test can check;
-  - labels: `type:feature|fix|chore|docs|eval`, `area:<component>`, `status:*` (below).
+  - labels: `type:feature|fix|chore|docs|eval`, `area:<component>`; `needs-input` while waiting for the developer.
+    Where an issue stands is the board's Status (below), not a label.
 - Agents may create issues once the developer has approved the plan.
+- Each issue gets a code trace (how the code behaves today, cited `path:line`), tasks and tests; the spec and
+  plan stay at milestone level (D-088).
 
 ### 7. Implement (per issue)
 - Branch: `<issue-number>-<short-slug>` from up-to-date `main`.
@@ -63,41 +69,79 @@ Milestone ──► spec ──► clarify ──► checklist ──► plan (+
   as known limits. Nothing unrequested slips in.
 
 ### 9. Pull request
-- One PR per issue, using `.github/pull_request_template.md`. The description teaches: what changed,
+- One PR per issue, using `.github/pull_request_template.md`. It says `Part of #N`, never `Closes #N`: GitHub would
+  close the issue on merge and the card would skip Production verification. The description teaches: what changed,
   **why this way, what was rejected, what fails without it**, how each acceptance criterion is tested,
   eval results if relevant, known limits, and **questions the developer should be able to answer** about
   this change (for interview practice).
-- CI must pass. The agent fixes CI failures on its own branch.
-- **The developer reviews and merges.** Agents never merge.
+- The PR is opened as a draft while the agent tests (board: Testing). Playwright covers the screen; CI must pass.
+  The agent fixes failures on its own branch.
+- When everything is green, the agent marks it ready, requests the developer's review and moves the card to QA.
+- **The developer QAs it locally, approves and merges.** Agents never merge. `main` accepts nothing else: 1
+  approval required, stale approvals dismissed, conversations resolved, no bypass (D-084).
 
 ### 10. Review fixes
 - Each review comment: confirm it, fix it with a test where it applies, push to the same branch, reply
   saying what changed. Don't argue with or silently skip a comment; if you disagree, explain and let the developer decide.
 
-## Status labels (state lives on GitHub)
-| Label | Meaning |
-|---|---|
-| `status:spec` | Milestone being specified |
-| `status:ready` | Issue approved, can be started |
-| `status:in-progress` | Agent working on it |
-| `status:blocked` | Waiting on a developer answer (the question is in a comment) |
-| `status:in-review` | PR open, waiting for the developer |
-| `status:changes-requested` | Review comments to address |
+## The board (state lives on GitHub, D-086, D-087)
+GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 
-Closed issue = merged PR. There is no other state store.
+| Status | Meaning | Moved there by | Assigned to |
+|---|---|---|---|
+| Todo | Issue written, in a milestone | built-in auto-add | nobody |
+| In progress | An agent session is working on it | the agent | OFF-rtk-bot |
+| Needs input | The agent asked a question in an issue comment and added `needs-input` | the agent | OFF-rtk |
+| Testing | Code done; draft PR; the agent runs the tests, Playwright included | the agent | OFF-rtk-bot |
+| QA | PR ready, checks green, the developer's review requested | the agent | OFF-rtk |
+| Production verification | PR merged; the developer checks it where it runs | Actions, on merge | OFF-rtk |
+| Done | The developer confirmed it and closed the issue | built-in, on close | - |
+
+- Back moves: the developer's answer on a `needs-input` issue → In progress (Actions removes the label); "changes
+  requested" on the PR → In progress.
+- Agents move their own steps with `gh project item-edit`, as the machine account.
+- **Production verification**, until the hosted demo exists: the production-like local run (the same container images
+  built from `main`, production settings, its own database, Intercom through a tunnel). Afterwards: the hosted demo,
+  deployed from `main` after each merge.
+- A question to the developer always goes in the issue (or PR) as a comment, all questions at once, each with a
+  recommended answer, so it is answered on GitHub.
+
+## Sessions
+- **The tooling is the opsagent-sdlc plugin** in `.claude/skills/opsagent-sdlc/` (D-088; to be built). Until it
+  exists, these files are the instructions.
+- **Green light**: the developer's approval of a milestone's plan. Agents then pick up that milestone's Todo issues
+  on their own, at most **2 issue sessions at once** (D-088).
+- **One new session per issue, one PR each.** It starts fresh, reads these files, works in its own worktree and
+  branch, and ends when its PR is in QA (it resumes for review fixes).
+- **One housekeeping session** carries out GitHub writes the planning session sends it: issues, labels, milestones,
+  board changes. It edits no files.
+- The planning session (milestones, specs, plans, decisions) does no GitHub writes itself.
+
+## Identities (D-085)
+- **Agents work as the machine account `OFF-rtk-bot`**, never as OFF-rtk, so the developer can approve their PRs.
+  - `gh`: the developer's active account stays OFF-rtk. Agents run each `gh` write with the bot's login:
+    `GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh ...` (Git Bash). The token is never printed or stored.
+  - Commits: `git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.noreply.github.com" commit`
+    (GitHub's private address). Not `git config user.name ...`: worktrees share one config file, so that would also
+    change the developer's identity in the main folder.
+  - Push through the bot's SSH host: `git push git@github-offrtk-bot:OFF-rtk/OpsAgent.git <branch>`.
+- Exception: the housekeeping session works as OFF-rtk for issues, labels, milestones and the board (the board is
+  owned by OFF-rtk). It never opens PRs.
+- **The developer, as OFF-rtk**: answers questions, reviews, approves, merges, checks production, closes issues.
+- Never the work account (2HMG-CC-Dev).
 
 ## Sync
-When the developer says "sync" (or starts a session), read the open milestone, its issues, open PRs,
-review comments and CI status from GitHub, and report what is waiting on the developer and what the
-agent will do next. Then do it.
+When the developer says "sync" (or starts a session), read the board, the open milestone, its issues, open PRs,
+review comments and CI status from GitHub, and report what is waiting on the developer (Needs input, QA, Production
+verification) and what the agents will do next. Then do it.
 
 ## GitHub permissions for agents (D-008)
 - **Allowed**: push feature branches; open and update PRs; create and edit issues, labels and milestones
-  (milestones only after the developer approves them); comment.
+  (milestones only after the developer approves them); comment; assign; move board cards.
 - **Never**: merge; push to `main`; force-push; delete branches others may use; change branch protection,
   secrets, settings, collaborators or visibility.
-- **Server-side enforcement**: once the repository exists, `main` is protected (PR required, CI required,
-  the developer's approval required). The developer sets this up; the agent gives the steps.
+- **Server-side enforcement** (set up by the developer 2026-12-21, D-084): `main` takes changes only through PRs with
+  the developer's approval, admins included. Required CI checks are added once CI exists.
 
 ## Gates
 | Gate | When | Who |
@@ -106,5 +150,6 @@ agent will do next. Then do it.
 | Spec clarified | Before the plan | Developer answers blocking questions |
 | Design approved (diagram + decisions) | Before issues | Developer |
 | Tests fail first | Before implementation | Agent, shown in the PR |
-| CI green, evals not regressed | Before review | CI |
-| Review + merge | Every PR | Developer |
+| CI and Playwright green, evals not regressed | Before QA | Agent and CI |
+| QA locally, approve, merge | Every PR | Developer |
+| Production verification, close the issue | After every merge | Developer |
