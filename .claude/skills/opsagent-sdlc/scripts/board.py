@@ -97,7 +97,7 @@ def show(token):
     for status in [o["name"] for o in board["field"]["options"]] + ["no status"]:
         here = [c["content"] for c in cards if (c["status"] or {}).get("name", "no status") == status and c["content"]]
         if here:
-            print(status)
+            print(f"{status} ({len(here)})")
         for issue in here:
             people = ", ".join(a["login"] for a in issue["assignees"]["nodes"]) or "nobody"
             print(f"  #{issue['number']} {issue['title']} ({people})")
