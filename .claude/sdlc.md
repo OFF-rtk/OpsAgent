@@ -105,8 +105,8 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 - **Production verification**, until the hosted demo exists: the production-like local run (the same container images
   built from `main`, production settings, its own database, Intercom through a tunnel). Afterwards: the hosted demo,
   deployed from `main` after each merge.
-- A question to the developer always goes in the issue (or PR) as a comment, all questions at once, each with a
-  recommended answer, so it is answered on GitHub.
+- A question to the developer always goes on the issue as a comment, all questions at once, each with a recommended
+  answer. Not on the PR: only an answer on the issue moves the card back.
 
 ## Sessions
 - **The tooling is the opsagent-sdlc plugin** in `.claude/skills/opsagent-sdlc/` (D-088). It holds the constitution
@@ -126,10 +126,11 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
     `GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh ...` (Git Bash). The token is never printed or stored.
   - Commits: `git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.noreply.github.com" commit`
     (GitHub's private address). Not `git config user.name ...`: worktrees share one config file, so that would also
-    change the developer's identity in the main folder.
+    change the developer's identity in the main folder. The guard hook blocks it.
   - Push through the bot's SSH host: `git push git@github-offrtk-bot:OFF-rtk/OpsAgent.git <branch>`.
 - **No exceptions**: every agent session writes to GitHub as the bot, the housekeeping session included (developer,
-  2026-12-22, D-085). The guard hook blocks a write made any other way.
+  2026-12-22, D-085). The guard hook blocks a write made any other way, and blocks the bot's commands while the bot is
+  signed out of `gh`: `gh` would ignore the empty token and write as the developer.
 - **The developer, as OFF-rtk**: answers questions, reviews, approves, merges, checks production, closes issues.
 - Never the work account (2HMG-CC-Dev).
 

@@ -1,6 +1,6 @@
 {
   "name": "opsagent-sdlc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "How work is done on OpsAgent: the constitution, the spec templates, a guard that keeps agents from merging, pushing to main or writing to GitHub as anyone but the bot, a board helper and a citation check.",
   "author": { "name": "OFF-rtk", "url": "https://github.com/OFF-rtk" }
 }
