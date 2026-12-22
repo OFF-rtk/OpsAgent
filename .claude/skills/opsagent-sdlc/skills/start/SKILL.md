@@ -26,7 +26,9 @@ Stop, say which one it is, and end the turn. Nothing on GitHub has changed yet.
   gh auth switch --hostname github.com --user OFF-rtk
   ```
 - **OFF-rtk-bot is not signed in**, or the work account is the active one.
-- **The milestone's plan is not approved on `main`.** Exception: the milestone's first issue, whose PR brings the plan.
+- **The milestone's plan is not approved on `main`.** Only exception: the milestone's first issue, because its PR is what
+  puts the plan there. It may start when the plan on the local branch the issue names has the line
+  `**Status**: approved by the developer, <date>`. No branch named, or no such line: stop.
 - **An issue it depends on is not merged yet.**
 - **Someone has it already**: the card is not in Todo, or a branch or PR for it exists. If that work is this session's
   own, go to `run`.
@@ -48,7 +50,11 @@ Stop, say which one it is, and end the turn. Nothing on GitHub has changed yet.
    git fetch git@github-offrtk-bot:OFF-rtk/OpsAgent.git main
    git merge --ff-only FETCH_HEAD
    ```
-   If the issue says its files wait on a local branch (a milestone's first issue), merge that branch in as well.
+   A milestone's first issue names a local branch where its files wait. Check the plan's status there, then merge that
+   branch in as well.
+   ```bash
+   git show <branch>:specs/<NNN-name>/plan.md
+   ```
 4. **The plan.** Read `specs/<NNN-name>/plan.md` for this issue: its status, what the issue depends on, and the spec
    lines (`FR-###`, `SC-###`) it serves. Check the hard stops above.
 5. **Take it.**

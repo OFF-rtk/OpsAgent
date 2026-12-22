@@ -20,7 +20,9 @@ Only repairs, each named in the report: a card the automation left behind, or a 
 
 ## Hard stops
 - **OFF-rtk is not the active `gh` account**: stop, as in `start`.
-- **No approved plan on `main`**: start nothing for that milestone. Say what it waits for.
+- **No approved plan on `main`**: start nothing for that milestone. Say what it waits for. Only exception: the milestone's
+  first issue, because its PR is what puts the plan on `main`. It may start when the plan on the local branch the issue
+  names has the line `**Status**: approved by the developer, <date>`. No branch named, or no such line: start nothing.
 - **Two issue sessions already running** (cards in In progress, Needs input or Testing): start no new one. Briefing an
   existing session is always allowed.
 - **Never answer, approve, merge or close** for the developer.
@@ -34,6 +36,10 @@ Only repairs, each named in the report: a card the automation left behind, or a 
    gh run list --repo OFF-rtk/OpsAgent --limit 10 --json name,conclusion,event,createdAt,url
    git fetch git@github-offrtk-bot:OFF-rtk/OpsAgent.git main
    git show FETCH_HEAD:specs/<NNN-name>/plan.md
+   ```
+   A milestone whose plan is not on `main` yet: read it on the local branch its first issue names.
+   ```bash
+   git show <branch>:specs/<NNN-name>/plan.md
    ```
    For each open PR, also its review comments (`fix`, step 1). Then list the app's sessions and match each to an issue by
    its number.
@@ -56,7 +62,7 @@ Only repairs, each named in the report: a card the automation left behind, or a 
    | The developer answered a question | Brief its session: "answered, pick it up as `ask` says" |
    | Changes requested, new review comments, a failed check or a conflict | Brief its session: `fix` |
    | In progress or Testing, but its session is gone | New session for the same issue and branch: `run`, picking up |
-   | Todo, plan approved, everything it depends on merged, fewer than 2 running | New session: `start` |
+   | Todo, plan approved (hard stops above), everything it depends on merged, fewer than 2 running | New session: `start` |
 
    Take Todo issues in the plan's order. If two would change the same files, start only the first.
 5. **End** with the one thing the developer should do first.
