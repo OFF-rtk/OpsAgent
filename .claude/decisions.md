@@ -94,6 +94,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-086 | GitHub board: Todo, In progress, Needs input, Testing, QA, Production verification, Done | Accepted |
 | D-087 | Board automation: agents move their steps, Actions moves the developer's events, built-ins add and close | Accepted |
 | D-088 | opsagent-sdlc: our own plugin in the repository, adapted from sdlc-core, GitHub-native | Accepted |
+| D-089 | PR size: product code must be reviewable by a person in one sitting; setup and docs may stay whole | Accepted |
 
 ---
 
@@ -1238,3 +1239,16 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 - **Rejected**: plain project skills in `.claude/skills/<name>/` (works, but no single versioned unit and no plugin
   hook root); a marketplace in the repository with `enabledPlugins` (needs an install on each machine; relative
   directory paths in settings are not documented); keeping sdlc-core itself (built for another project's limits).
+
+## D-089: PR size depends on what is in it
+- **Decided**: developer, 2026-12-22, when asked whether to split issue 4 (the plugin's skills): "This is a setup PR so
+  we can put the issue whole the code ones should be atleast reviewable by a person". **Status**: Accepted.
+- **Decision**: a PR with **product code** (OpsAgent itself) must be small enough for a person to review in one sitting,
+  about 30 minutes. If it is not, the issue is split. A **setup or docs** PR (the way of working, the plugin, automation,
+  documents) may stay whole even when it is large. A PR with both follows the product rule.
+- **Why**: the developer reads product code line by line, because they must be able to explain it; past one sitting,
+  reading turns into skimming. Setup and docs get a check, not a line-by-line reading, and their parts often make sense
+  only together: eight skills that point to each other are harder to judge one at a time.
+- **Assumption** (agent): "reviewable by a person" means the 30 minutes `sdlc.md` already aimed for.
+- **Rejected**: one limit for every PR (what the rules said before; it would cut setup work into pieces that cannot be
+  used alone); a limit in lines (30 lines of permission logic can take longer to review than 300 of test data).

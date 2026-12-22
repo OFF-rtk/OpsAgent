@@ -11,7 +11,7 @@ Read these before any work, in order:
 - **Do not use the sdlc-core plugin here** (its skills, rules or guard): it belongs to a different project; OpsAgent only takes ideas from it.
 - **Creating the GitHub repository, making anything public, or adding collaborators** needs the developer's yes in chat first.
 - **Never guess.** An unknown that matters is a question for the developer. A reasonable default is written down as an assumption with its reason.
-- **The developer learns from every change.** Explain *why* in PR descriptions: what was chosen, what was rejected, what fails without it. Keep PRs small enough to review in one sitting.
+- **The developer learns from every change.** Explain *why* in PR descriptions: what was chosen, what was rejected, what fails without it. Keep PRs with product code small enough for a person to review in one sitting, or split them; setup and docs PRs may stay whole (D-089).
 - **Secrets:** never commit `.env` files, keys or tokens; never print their values.
 - **Shell:** the developer runs commands in PowerShell. Give runnable commands as PowerShell. Destructive git commands are blocked by a local guard: give the developer the exact command to run themselves instead of working around it.
 
