@@ -141,7 +141,7 @@ NOT_THE_BOT = [
     "",
     "GH_TOKEN=$(gh auth token) ",
     "GH_TOKEN=$(gh auth token --user OFF-rtk) ",
-    "GH_TOKEN=$(gh auth token --user 2HMG-CC-Dev) ",
+    "GH_TOKEN=$(gh auth token --user another-account) ",
     "GH_TOKEN=$TOKEN ",
     BOT.strip() + "; ",  # without export, gh never sees it
     "GH_TOKEN='$(gh auth token --user OFF-rtk-bot)' ",  # single quotes: the text, not the token

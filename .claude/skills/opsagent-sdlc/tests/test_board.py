@@ -97,7 +97,7 @@ def test_every_github_call_is_made_as_the_bot(gh):
 
 @pytest.mark.parametrize("command", [["move", "3", "QA"], ["show"]])
 def test_stops_when_off_rtk_is_not_the_active_account(gh, capsys, command):
-    fake = gh(active="2HMG-CC-Dev")
+    fake = gh(active="another-account")
     assert board.main(command) == 1
     assert [args[:2] for args, _ in fake.calls] == [["auth", "status"]]
     assert "active" in capsys.readouterr().err
