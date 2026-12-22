@@ -39,7 +39,8 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    ```
    It only proves that the lines exist. Open each cited line again and check that it says what you claim.
 2. **Tasks**, from `core/templates/tasks.md`: for every acceptance criterion a test task, then the task that makes it
-   pass. Drop template parts that do not apply. No spec? Call the issue's criteria AC1, AC2. A criterion no test can check says how it is checked instead.
+   pass. Drop template parts that do not apply. No spec? Call the issue's criteria AC1, AC2. A criterion no test can
+   check says how it is checked instead.
 3. **Tests first.** Write them, run them, and see each fail for the right reason: the missing behaviour, not a typo or a
    missing import. Commit them, with the trace and tasks, before any code. That commit is the proof in the PR.
 4. **Implement** the smallest change that passes. Never weaken a committed test; `git diff <tests commit> -- <test files>`
@@ -73,7 +74,7 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
 
    | Check | Needed when | Until it exists |
    |---|---|---|
-   | The tests, on the last commit | always | - |
+   | The tests, on the last commit: these, and the product's own once it has some | always | - |
    | CI: `gh pr checks <PR> --repo OFF-rtk/OpsAgent` | always | write "CI: none yet", with your local results |
    | Playwright (tests in a real browser) | a screen changes | check the screen by hand in the built-in browser |
    | Evaluation suite, before and after | a prompt, model, policy, tool or rule changes | "not run: no suite yet", as the first Known limit |
