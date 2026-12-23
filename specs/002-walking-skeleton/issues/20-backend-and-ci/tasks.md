@@ -26,17 +26,17 @@ red PR. **AC6** is the developer's comment: `run` step 8 names the checks that m
 
 ## Phase 3: Implementation
 
-- [ ] T009 [US4] `backend/src/opsagent/settings.py` (FR-012)
-- [ ] T010 [US4] `backend/src/opsagent/records/database.py` and the health page in `backend/src/opsagent/api.py` (FR-012)
-- [ ] T011 [US4] `backend/alembic.ini`, `backend/migrations/` with an empty first script
-- [ ] T012 [US4] `.github/workflows/ci.yml` (FR-013, D-096)
-- [ ] T013 Step 8 of `.claude/skills/opsagent-sdlc/skills/run/SKILL.md`
-- [ ] T014 `.claude/knowledge-base.md` and `.claude/sdlc.md`, where they say that there is no code and no CI yet
+- [X] T009 [US4] `backend/src/opsagent/settings.py` (FR-012)
+- [X] T010 [US4] `backend/src/opsagent/records/database.py` and the health page in `backend/src/opsagent/api.py` (FR-012)
+- [X] T011 [US4] `backend/alembic.ini`, `backend/migrations/` with an empty first script
+- [X] T012 [US4] `.github/workflows/ci.yml` (FR-013, D-096)
+- [X] T013 Step 8 of `.claude/skills/opsagent-sdlc/skills/run/SKILL.md`
+- [X] T014 `.claude/knowledge-base.md` and `.claude/sdlc.md`, where they say that there is no code and no CI yet
 
 ## Phase 4: Checks
 
-- [ ] T015 [US4] The API by hand: start, health page, database stopped and started again
-- [ ] T016 [US4] The key search finds a planted key, in a throwaway repository
+- [X] T015 [US4] The API by hand: start, health page, database stopped and started again
+- [X] T016 [US4] The key search finds a planted key, in a throwaway repository
 - [ ] T017 [US4] US4/AS4 (AC5): a throwaway PR with a broken test, shown red, then abandoned
 - [ ] T018 All checks on the last commit; the results go in the PR
 
