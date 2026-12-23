@@ -11,19 +11,19 @@ what git and `gh` really do. AC6 is a line count against `main`.
 
 ## Phase 1: Test first
 
-- [ ] T001 [AC1] Test in `.claude/skills/opsagent-sdlc/tests/test_skills.py`: a block that uses `FETCH_HEAD` fetches `main` before it; see it fail for `run` only
+- [X] T001 [AC1] Test in `.claude/skills/opsagent-sdlc/tests/test_skills.py`: a block that uses `FETCH_HEAD` fetches `main` before it; see it fail for `run` only
 
 ## Phase 2: The skills
 
-- [ ] T002 [AC1] Fetch `main` in the block of step 7 in `skills/run/SKILL.md`
-- [ ] T003 [AC2, AC3, AC4] Steps 3 and 8 of `skills/run/SKILL.md`
-- [ ] T004 [AC5] Step 3 of `skills/start/SKILL.md`
+- [X] T002 [AC1] Fetch `main` in the block of step 7 in `skills/run/SKILL.md`
+- [X] T003 [AC2, AC3, AC4] Steps 3 and 8 of `skills/run/SKILL.md`
+- [X] T004 [AC5] Step 3 of `skills/start/SKILL.md`
 
 ## Phase 3: Checks
 
-- [ ] T005 [AC1] Old and new commands of step 7, side by side in a throwaway repository
-- [ ] T006 [AC4, AC5] What `gh pr checks` and `git merge` do, seen for real
-- [ ] T007 [AC6] Line counts, and the working-method tests on the last commit; record the results in the PR
+- [X] T005 [AC1] Old and new commands of step 7, side by side in a throwaway repository
+- [X] T006 [AC4, AC5] What `gh pr checks` and `git merge` do, seen for real
+- [X] T007 [AC6] Line counts, and the working-method tests on the last commit; record the results in the PR
 
 ## Coverage
 
