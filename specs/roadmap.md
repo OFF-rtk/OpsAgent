@@ -29,7 +29,7 @@ it; some start earlier.
 - **Attacks come before refunds**, so the rules are proven before money can move, even in test mode.
 - **Shadow mode comes right after the four P1 stories** (1 to 4), because it is the pitch. Its first report hands over
   ticket types T3 to T6; it can be run again after milestone 11.
-- **The hosted demo waits until there is something to show** (D-087).
+- **The hosted demo waits until there is something to show** (D-086).
 - **Stories 10 and 12 go together**: both read the records of one ticket.
 
 ## Known limits

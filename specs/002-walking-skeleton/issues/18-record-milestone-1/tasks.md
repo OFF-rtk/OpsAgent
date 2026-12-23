@@ -18,7 +18,7 @@ cannot fail first.
 
 - [X] T002 Merge `m1-walking-skeleton-plan` (tip `0aa597b`) with its commits as they are (AC1 to AC4)
 - [X] T003 Read the files against the decisions, the system spec, the drawings' source and GitHub issues 19 to 25
-- [ ] T004 Correct what T003 finds: `specs/roadmap.md` names D-087 for a rule that stands in D-086
+- [X] T004 Correct what T003 finds: `specs/roadmap.md` names D-087 for a rule that stands in D-086
 
 ## Phase 3: Checks
 
