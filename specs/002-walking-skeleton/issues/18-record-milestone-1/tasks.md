@@ -22,8 +22,8 @@ cannot fail first.
 
 ## Phase 3: Checks
 
-- [ ] T005 Run the script and the working-method tests on the last commit; record the results in the PR
-- [ ] T006 Look at the files and the three drawings on GitHub, on the pushed branch; record the result in the PR
+- [X] T005 Run the script and the working-method tests on the last commit; record the results in the PR
+- [X] T006 Look at the files and the three drawings on GitHub, on the pushed branch; record the result in the PR
 
 ## Coverage
 
