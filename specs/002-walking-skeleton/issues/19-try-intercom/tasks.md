@@ -9,6 +9,12 @@ with everything personal replaced, **AC4** no key printed, saved or committed.
 **Tests**: the script is tested against a small fake Intercom, so that the developer has to be asked only once. The fake
 proves the script, never Intercom: AC1 and AC2 are proven only by the real run (US5 in the plan's test table).
 
+## Answers
+
+- May this run use ngrok if Cloudflare's tunnel still does not work
+  ([question 2](https://github.com/OFF-rtk/OpsAgent/issues/19#issuecomment-8004257859))? **Yes, if needed** (answered by
+  developer in the session's chat, 2026-12-24). For this run only: D-095 stays as it is.
+
 ## Phase 1: Tests first
 
 - [X] T001 [AC1, AC2] The whole trial against the fake: all six abilities, a repeated notice, a signed-in customer, in `trials/intercom/test_trial.py`
