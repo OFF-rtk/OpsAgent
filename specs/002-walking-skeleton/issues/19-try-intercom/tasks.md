@@ -11,17 +11,20 @@ proves the script, never Intercom: AC1 and AC2 are proven only by the real run (
 
 ## Phase 1: Tests first
 
-- [ ] T001 [AC1, AC2] The whole trial against the fake: all six abilities, a repeated notice, a signed-in customer, in `trials/intercom/test_trial.py`
-- [ ] T002 [AC1] A forged or changed notice is refused; an ability that is refused is recorded as "did not work"
-- [ ] T003 [AC3] Replacing: nothing from the original stays, equal numbers stay equal, the shape is kept
-- [ ] T004 [AC4] No key in the output, the saved files or an error; a missing setting is named without any value
-- [ ] T005 [AC1, AC3] The record has a dated line for each ability, and the saved examples are replaced ones (red until T010)
+- [X] T001 [AC1, AC2] The whole trial against the fake: all six abilities, a repeated notice, a signed-in customer, in `trials/intercom/test_trial.py`
+- [X] T002 [AC1] A forged or changed notice is refused; an ability that is refused is recorded as "did not work"
+- [X] T003 [AC3] Replacing: nothing from the original stays, equal numbers stay equal, the shape is kept
+- [X] T004 [AC4] No key in the output, the saved files or an error; a missing setting is named without any value
+- [X] T005 [AC1, AC3] The record has a dated line for each ability, and the saved examples are replaced ones (red until T010)
 
 ## Phase 2: The script
 
-- [ ] T006 [AC1 to AC4] `trials/intercom/trial.py` and its `README.md`
-- [ ] T007 `.env.example` with every name the milestone needs; `last-run/` in `.gitignore`
-- [ ] T008 [AC1] The tunnel tried for real, without any key: `HEAD` and a signed notice from outside
+- [X] T006 [AC1 to AC4] `trials/intercom/trial.py` and its `README.md`
+- [X] T007 `.env.example` with every name the milestone needs; `last-run/` in `.gitignore`
+- [ ] T008 [AC1] The tunnel tried for real, without any key: `HEAD` and a signed notice from outside.
+  2026-12-23: it starts and connects, but its address never exists in DNS (error 1016), with two releases and both transports.
+  A container does reach the script. The script now checks its address before it asks anyone, and takes another tunnel's
+  address (`--address`)
 
 ## Phase 3: The real run
 

@@ -161,7 +161,8 @@ def run(tmp_path, capsys):
             claims = re.search(r"[\w-]+\.([\w-]+)\.[\w-]+", page.split("intercom_user_jwt")[1]).group(1)
             user = json.loads(base64.urlsafe_b64decode(claims + "=="))["user_id"]
             number = fake.new_conversation({"type": "user", "id": "beef01"}, user)
-            fake.add(number, "comment", {"type": "bot", "id": "77", "name": "Fin", "from_ai_agent": False}, by_api=False)
+            bot = {"type": "bot", "id": "77", "name": "Fin", "from_ai_agent": False}
+            fake.add(number, "comment", bot, by_api=False)
 
         results = trial.run(SETTINGS, api=fake.url, folder=tmp_path, tunnel=tunnel, ask=lambda text: "",
                             open_page=customer_writes, wait=3, settle=0.2)
@@ -208,6 +209,19 @@ def test_an_ability_that_intercom_refuses_is_recorded_and_the_rest_goes_on(run, 
     results, _, _ = run()
     assert results["abilities"]["assign"] == {"result": "did not work", "came back": "403 action_forbidden"}
     assert results["answers"]["the signed-in customer's number comes back as external_id"] == "yes"
+
+
+def test_an_unreachable_tunnel_stops_before_anyone_is_asked(tmp_path):
+    def broken_tunnel(port):
+        return "http://127.0.0.1:1", lambda: stopped.append(True)
+
+    def ask(text):
+        raise AssertionError("asked although the address does not work")
+
+    stopped = []
+    with pytest.raises(SystemExit, match="cannot be reached"):
+        trial.run(SETTINGS, api=FakeIntercom().url, folder=tmp_path, tunnel=broken_tunnel, ask=ask, wait=0.5)
+    assert stopped == [True]
 
 
 def test_no_key_and_nothing_personal_is_printed_or_saved(run):
@@ -282,8 +296,8 @@ def test_replacing_keeps_the_shape_and_the_relations_but_no_content():
 
 def test_missing_settings_are_named_without_values(tmp_path):
     env = tmp_path / ".env"
-    env.write_text('INTERCOM_APP_ID="wrkspc1"\nINTERCOM_READ_TOKEN=read-token-SECRET-1\nINTERCOM_REPLY_TOKEN=\n# note\n',
-                   encoding="utf-8-sig")
+    env.write_text('INTERCOM_APP_ID="wrkspc1"\nINTERCOM_READ_TOKEN=read-token-SECRET-1\nINTERCOM_REPLY_TOKEN=\n'
+                   "# note\n", encoding="utf-8-sig")
     inside = tmp_path / "a" / "b"
     inside.mkdir(parents=True)
     with pytest.raises(SystemExit) as stop:

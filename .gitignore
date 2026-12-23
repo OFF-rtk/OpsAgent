@@ -36,3 +36,6 @@ test-results/
 .idea/
 .DS_Store
 Thumbs.db
+
+# What a trial against a real service saved on this machine
+trials/*/last-run/
