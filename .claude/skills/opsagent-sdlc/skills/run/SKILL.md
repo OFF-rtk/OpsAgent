@@ -39,10 +39,10 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    ```
    It only proves that the lines exist. Open each cited line again and check that it says what you claim.
 2. **Tasks**, from `core/templates/tasks.md`: for every acceptance criterion a test task, then the task that makes it
-   pass. Drop template parts that do not apply. No spec? Call the issue's criteria AC1, AC2. A criterion no test can
-   check says how it is checked instead.
+   pass. Drop parts that do not apply. No spec? Call the criteria AC1, AC2. No test possible? Say how it is checked.
 3. **Tests first.** Write them, run them, and see each fail for the right reason: the missing behaviour, not a typo or a
    missing import. Commit them, with the trace and tasks, before any code. That commit is the proof in the PR.
+   A milestone's first issue has its finished files from `start`: there, the proof is the check failing on old `main`.
 4. **Implement** the smallest change that passes. Never weaken a committed test; `git diff <tests commit> -- <test files>`
    may show additions only.
 5. **Compare** the whole diff with the issue, spec, plan and constitution. Something missing, half done, contradicting or
@@ -58,24 +58,24 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    python .claude/skills/opsagent-sdlc/scripts/board.py move <N> "Testing"
    ```
 7. **Nothing may close the issue on merge.** GitHub reads close, fix or resolve (any form) right before an issue number as
-   an order, in the PR text and in commit messages. Both commands must print nothing; run them again after any edit:
+   an order, in the PR text and in commit messages. After the fetch, nothing may be printed. After any edit, run it all:
    ```bash
+   git fetch git@github-offrtk-bot:OFF-rtk/OpsAgent.git main
    gh pr view <PR> --repo OFF-rtk/OpsAgent --json closingIssuesReferences --jq '.closingIssuesReferences[].number'
    git log --format=%B FETCH_HEAD..HEAD | grep -iE '\b(close|fix|resolve)(s|d|es|ed)?:? +[^ ]*#[0-9]'
    ```
-8. **Test it for real**, and write each check, its command and its result in the PR's text. A check that did not run is
-   listed as not run, with the reason; never as passed.
+8. **Test it for real.** First tick the last tasks, commit and push; every check runs on that commit. Write each check,
+   its command and result in the PR's text. One that did not run is listed as not run, with the reason; never as passed.
    ```bash
    uv run --with pytest pytest .claude/skills/opsagent-sdlc/tests .github/scripts
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh pr edit <PR> --repo OFF-rtk/OpsAgent --body-file <file>
    ```
-   Name folders that start with a dot, as here: pytest skips them otherwise. No `uv` on the PC? Install it in a throwaway
-   `python -m venv` outside the repository.
+   Name folders that start with a dot: pytest skips them otherwise. No `uv`? Use `python -m venv` outside the repo.
 
    | Check | Needed when | Until it exists |
    |---|---|---|
    | The tests, on the last commit: these, and the product's own once it has some | always | - |
-   | CI: `gh pr checks <PR> --repo OFF-rtk/OpsAgent` | always | write "CI: none yet", with your local results |
+   | CI: `gh pr checks <PR> --repo OFF-rtk/OpsAgent` | always | "no checks reported" (exit code 1) means that none ran, not that one failed: write "CI: none yet", with your local results |
    | Playwright (tests in a real browser) | a screen changes | check the screen by hand in the built-in browser |
    | Evaluation suite, before and after | a prompt, model, policy, tool or rule changes | "not run: no suite yet", as the first Known limit |
    | The container images | how the app is built or started changes | run it with the project's own start command |

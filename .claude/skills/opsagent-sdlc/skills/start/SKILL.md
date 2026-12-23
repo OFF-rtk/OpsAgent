@@ -50,10 +50,11 @@ Stop, say which one it is, and end the turn. Nothing on GitHub has changed yet.
    git fetch git@github-offrtk-bot:OFF-rtk/OpsAgent.git main
    git merge --ff-only FETCH_HEAD
    ```
-   A milestone's first issue names a local branch where its files wait. Check the plan's status there, then merge that
-   branch in as well.
+   A milestone's first issue names a local branch where its files wait. Check the plan's status there, then merge it.
+   A fast-forward is fine: its commits stay unchanged. If `main` has moved, git adds a merge commit, made as the bot.
    ```bash
    git show <branch>:specs/<NNN-name>/plan.md
+   git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.noreply.github.com" merge --no-edit <branch>
    ```
 4. **The plan.** Read `specs/<NNN-name>/plan.md` for this issue: its status, what the issue depends on, and the spec
    lines (`FR-###`, `SC-###`) it serves. Check the hard stops above.
@@ -66,5 +67,4 @@ Stop, say which one it is, and end the turn. Nothing on GitHub has changed yet.
 
 ## Good to know
 - The app names the local branch itself. Leave that name; every push names the real branch, as `run` shows.
-- Hooks and skills load from the main folder, not from this worktree. When this worktree's copy of a skill is newer,
-  follow the worktree's copy.
+- Hooks and skills load from the main folder, not from this worktree. If this worktree's copy is newer, follow that.

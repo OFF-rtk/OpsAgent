@@ -113,6 +113,14 @@ def test_the_guard_allows_every_command_a_skill_gives(name):
 
 
 @pytest.mark.parametrize("name", SKILLS)
+def test_a_block_that_uses_fetch_head_fetches_main_first(name):
+    """Every fetch overwrites FETCH_HEAD, so one from an earlier block may point to another branch by now."""
+    for block in blocks(name, "bash"):
+        before, used, _ = block.partition("FETCH_HEAD")
+        assert not used or re.search(r"^ *git fetch \S+ main$", before, re.M), block
+
+
+@pytest.mark.parametrize("name", SKILLS)
 def test_github_writes_appear_only_in_bash_blocks_where_the_guard_test_sees_them(name):
     prose = re.sub(r"^ *```bash\n.*?^ *```", "", text_of(name), flags=re.S | re.M)
     assert not WRITES.search(prose)
