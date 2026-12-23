@@ -126,6 +126,16 @@ def test_github_writes_appear_only_in_bash_blocks_where_the_guard_test_sees_them
     assert not WRITES.search(prose)
 
 
+def test_run_names_every_check_that_must_pass_and_the_job_that_is_none():
+    """`gh pr checks` lists the board's job too; read as a test, it would pass a PR that nothing tested."""
+    def jobs(workflow):
+        return re.findall(r"^    name: (.+?) *$", (ROOT / ".github/workflows" / workflow).read_text(encoding="utf-8"), re.M)
+    [row] = [line for line in text_of("run").splitlines() if "`gh pr checks" in line]
+    must_pass, _, rest = row.partition("Not a test")
+    assert re.findall(r"\*\*(.+?)\*\*", must_pass) == jobs("ci.yml")
+    assert [f"**{name}**" in rest for name in jobs("board.yml")] == [True]
+
+
 @pytest.mark.parametrize("heading", ["Reading order", "How to QA it", "Decisions the agent made", "Checks run",
                                      "After the merge"])
 def test_the_pr_template_has_the_parts_the_skills_fill_in(heading):
