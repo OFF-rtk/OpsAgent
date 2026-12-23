@@ -37,8 +37,8 @@ red PR. **AC6** is the developer's comment: `run` step 8 names the checks that m
 
 - [X] T015 [US4] The API by hand: start, health page, database stopped and started again
 - [X] T016 [US4] The key search finds a planted key, in a throwaway repository
-- [ ] T017 [US4] US4/AS4 (AC5): a throwaway PR with a broken test, shown red, then abandoned
-- [ ] T018 All checks on the last commit; the results go in the PR
+- [X] T017 [US4] US4/AS4 (AC5): a throwaway PR with a broken test, shown red, then abandoned
+- [X] T018 All checks on the last commit; the results go in the PR
 
 ## Coverage
 
