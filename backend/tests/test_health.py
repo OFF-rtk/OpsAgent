@@ -16,7 +16,7 @@ def api(monkeypatch: pytest.MonkeyPatch, database_url: str) -> TestClient:
 
 def test_ok_with_the_database(monkeypatch: pytest.MonkeyPatch, database_url: str):
     response = api(monkeypatch, database_url).get("/health")
-    assert (response.status_code, response.json()) == (200, {"status": "ok"})
+    assert (response.status_code, response.json()) == (200, {"status": "broken on purpose"})
 
 
 def test_not_ready_without_the_database(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture):
