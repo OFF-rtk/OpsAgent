@@ -1,6 +1,6 @@
 # Implementation Plan: Walking skeleton
 
-**Status**: draft, waiting for the developer's approval
+**Status**: approved by the developer, 2026-12-23
 **Local branch**: `m1-walking-skeleton-plan` | **Base commit**: `0397f9a` | **Date**: 2026-12-23
 **Spec**: `spec.md` | **Trace brief**: none, there is no product code yet
 

@@ -96,12 +96,12 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-088 | opsagent-sdlc: our own plugin in the repository, adapted from sdlc-core, GitHub-native | Accepted |
 | D-089 | PR size: product code must be reviewable by a person in one sitting; setup and docs may stay whole | Accepted |
 | D-090 | A draft order for all milestones, in `specs/roadmap.md`; milestone 1 answers with a fixed text and no model | Accepted |
-| D-091 | OpsAgent replies only when the newest message is the customer's; the conversation itself shows whether a reply went out | Proposed |
-| D-092 | A job is taken for 60 seconds, tried 7 times over about 53 minutes, one at a time per conversation | Proposed |
-| D-093 | Message texts are not stored until something needs them | Proposed |
-| D-094 | Two Python projects in one repository, one image for API and worker; Python 3.14, PostgreSQL 18 | Proposed |
-| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Proposed |
-| D-096 | Checks on every PR run without any key; the developer makes them required once they exist | Proposed |
+| D-091 | OpsAgent replies only when the newest message is the customer's; the conversation itself shows whether a reply went out | Accepted |
+| D-092 | A job is taken for 60 seconds, tried 7 times over about 53 minutes, one at a time per conversation | Accepted |
+| D-093 | Message texts are not stored until something needs them | Accepted |
+| D-094 | Two Python projects in one repository, one image for API and worker; Python 3.14, PostgreSQL 18 | Accepted |
+| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Accepted |
+| D-096 | Checks on every PR run without any key; the developer makes them required once they exist | Accepted |
 
 ---
 
@@ -1277,7 +1277,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 - **Known limit**: about 13 weeks of work, while D-082's budget covers two months.
 
 ## D-091: When a reply is due, and how a repeat is prevented
-- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-037 for the helpdesk.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted. Fills in D-037 for the helpdesk.
 - **Decision**: before sending, the worker reads the conversation. A reply is due only when the newest message, leaving out
   the helpdesk's automatic ones, is the customer's. After a stop or an unclear answer it reads again: if our reply is there,
   nothing is sent.
@@ -1292,7 +1292,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   is silent, but a new customer message gets a reply again until handover is built.
 
 ## D-092: How jobs are taken and tried again
-- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-038 and D-040.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted. Fills in D-038 and D-040.
 - **Decision**: a worker takes a job for 60 seconds. If it stops, the job is free again after that. A failed try waits
   10 s, 30 s, 2 min, 5 min, 15 min, then 30 min: 7 tries over about 53 minutes, inside the hour the system spec allows. A
   request that Intercom refuses for good (a 4xx other than 429) is not tried again. The database allows one running job
@@ -1304,7 +1304,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   would run for ever); a queue library (D-076).
 
 ## D-093: No message texts stored yet
-- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted.
 - **Decision**: we keep the numbers of the notice, conversation, message and customer, and never the text. The adapter
   drops it as soon as it has read who wrote.
 - **Why**: a fixed reply does not need the text. What is not stored cannot leak and needs no deletion after 30 days
@@ -1312,7 +1312,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 - **Rejected**: storing the whole notice "in case we need it" (customer data without a use, and no deletion yet).
 
 ## D-094: Repository layout and versions
-- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-066, D-067 and D-075.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted. Fills in D-066, D-067 and D-075.
 - **Decision**: `backend/` (OpsAgent: one image, started as the API or as the worker) and `demo-app/` (the fake startup
   app), each its own Python project with its own lock file. The approval screen gets `screen/` later. Python 3.14,
   PostgreSQL 18.
@@ -1323,7 +1323,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   checked).
 
 ## D-095: The tunnel for local work
-- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-032 and D-067.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted. Fills in D-032 and D-067.
 - **Decision**: Cloudflare's quick tunnel, started with everything else. OpsAgent does not know which tunnel is used.
 - **Why**: free and without an account. The price: its address changes at each start, so the developer pastes the new one
   into Intercom each time.
@@ -1332,7 +1332,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   for the hosted demo, D-080); no tunnel (Intercom cannot reach a laptop).
 
 ## D-096: Checks on every PR
-- **Decided**: waiting for the developer (milestone 1's plan). **Status**: Proposed. Fills in D-081 and D-084.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted. Fills in D-081 and D-084.
 - **Decision**: GitHub Actions runs, side by side: the backend's tests with a throwaway database, the demo app's tests,
   style, types and module borders, the working-method tests (which nothing ran automatically so far), and a search for
   committed keys. No job gets a key. After the first green run the developer makes these checks required on `main`.
