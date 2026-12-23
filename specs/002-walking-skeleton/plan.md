@@ -141,19 +141,20 @@ compose.yaml (3, 8), .env.example (2), README.md (8)
 
 ## Issues
 
-| # | Issue | Serves | Depends on | Size |
-|---|---|---|---|---|
-| 1 | Record milestone 1's spec, plan and the roadmap on `main` | - | - | docs only |
-| 2 | Try Intercom for real and record what works | FR-014, SC-006 | 1 | small |
-| 3 | Backend project and checks on every PR | FR-012, FR-013 | 1 | medium, mostly setup |
-| 4 | Receive a customer's message and show its story | FR-001, 002, 003, 009, 010; SC-003, SC-004 | 2, 3 | medium |
-| 5 | Worker: jobs that survive a stop | FR-007, FR-008 | 4 | medium |
-| 6 | Answer in the conversation, once | FR-004, 005, 006, 010; SC-002 | 5 | medium |
-| 7 | Demo app: one page with the chat window | FR-011, FR-012 | 2, 3 | small |
-| 8 | Start everything with one command, and show the milestone | FR-012; SC-001, SC-005 | 6, 7 | small |
+| # | GitHub | Issue | Serves | Depends on | Size |
+|---|---|---|---|---|---|
+| 1 | [#18](https://github.com/OFF-rtk/OpsAgent/issues/18) | Record milestone 1's spec, plan and the roadmap on `main` | - | - | docs only |
+| 2 | [#19](https://github.com/OFF-rtk/OpsAgent/issues/19) | Try Intercom for real and record what works | FR-014, SC-006 | 1 | small |
+| 3 | [#20](https://github.com/OFF-rtk/OpsAgent/issues/20) | Backend project and checks on every PR | FR-012, FR-013 | 1 | medium, mostly setup |
+| 4 | [#21](https://github.com/OFF-rtk/OpsAgent/issues/21) | Receive a customer's message and show its story | FR-001, 002, 003, 009, 010; SC-003, SC-004 | 2, 3 | medium |
+| 5 | [#22](https://github.com/OFF-rtk/OpsAgent/issues/22) | Worker: jobs that survive a stop | FR-007, FR-008 | 4 | medium |
+| 6 | [#23](https://github.com/OFF-rtk/OpsAgent/issues/23) | Answer in the conversation, once | FR-004, 005, 006, 010; SC-002 | 5 | medium |
+| 7 | [#24](https://github.com/OFF-rtk/OpsAgent/issues/24) | Demo app: one page with the chat window | FR-011, FR-012 | 2, 3 | small |
+| 8 | [#25](https://github.com/OFF-rtk/OpsAgent/issues/25) | Start everything with one command, and show the milestone | FR-012; SC-001, SC-005 | 6, 7 | small |
 
-2 and 3 can run together, and so can 7 with 4, 5 or 6. The numbers here are the plan's; GitHub's are added once the issues
-exist.
+2 and 3 can run together, and so can 7 with 4, 5 or 6. "Issue 2" in this plan and in
+`docs/architecture/` means the plan's number, in the first column. On GitHub this is [milestone 2](https://github.com/OFF-rtk/OpsAgent/milestone/2),
+"1: Walking skeleton".
 
 ### 1. Record milestone 1's spec, plan and the roadmap on `main`
 - **What**: the files waiting on the local branch `m1-walking-skeleton-plan`: `specs/002-walking-skeleton/`,
