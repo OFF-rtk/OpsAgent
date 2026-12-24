@@ -41,7 +41,7 @@ In progress or Testing → Needs input. The developer's answer moves it back to 
 
    Answer in one comment, for example "1: yes". Your comment moves the card back to In progress.
    ```
-   For a check or a step only the developer can do: the exact steps (PowerShell), and what a pass looks like.
+   For a check or a step only the developer can do: the exact steps (Bash), and what a pass looks like.
 4. **Post it, then label, assign and move**, in this order:
    ```bash
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh issue comment <N> --repo OFF-rtk/OpsAgent --body-file <file>
