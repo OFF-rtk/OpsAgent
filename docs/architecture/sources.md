@@ -3,22 +3,27 @@
 Where a fact or a pattern comes from. **Checked** = the page was read on that date. **Known, not re-checked** = general
 knowledge, no page read. **Our design** = we chose it; the decision says why.
 
-## Intercom (all read 2026-12-23)
+## Chatwoot 4.21.0 (tried and read 2026-12-25)
+
+**Tried** = seen in the trial on the laptop. **Code** = read in Chatwoot's public source at that version.
 
 | Fact | Status | Source |
 |---|---|---|
-| A notice is signed with HMAC-SHA1 over the raw text, using the app's client secret, in the header `X-Hub-Signature: sha1=...` | Checked | [Webhook topics](https://developers.intercom.com/docs/references/webhooks/webhook-models) |
-| We have 5 seconds to confirm. Otherwise Intercom sends once more after 1 minute, then marks the delivery as failed | Checked | same page |
-| The order of notices is not guaranteed, and repeats can happen | Checked | [Webhook notifications](https://developers.intercom.com/docs/webhooks/webhook-notifications) |
-| Errors for more than seven days suspend a private app's subscription; "Set live" resumes it | Checked | same page |
-| The address must use HTTPS and answer a `HEAD` request when it is saved | Checked | [Set up webhooks](https://developers.intercom.com/docs/webhooks/setting-up-webhooks) |
-| Topics for a customer's message: `conversation.user.created` and `conversation.user.replied` | Checked | Webhook topics |
-| A reply can come from a teammate (`admin`) or a bot. No field recognises a repeated request | Checked: the request's fields list none | [Reply to a conversation](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/conversations/replyconversation) |
-| An internal note uses the same call; assigning has its own | Checked | same page, and [Manage a conversation](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/conversations/manageconversation) |
-| Reading and writing conversations are separate permissions | Checked for the list; **whether a private app can drop "write" is tried in issue 2** | [OAuth scopes](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes) |
-| A development workspace is free, in the US region, for development only, sends no email and holds 20 contacts | Checked | [Set up a workspace](https://developers.intercom.com/docs/build-an-integration/getting-started) |
-| A signed-in customer is proven with a signed token (JWT) that our server makes; `user_id` is required. Requiring it cannot be undone on the web | Checked | [Messenger and JWTs](https://www.intercom.com/help/en/articles/10589769-authenticating-users-in-the-messenger-with-json-web-tokens-jwts) |
-| A repeated notice keeps its number (`id`) | **Not stated** by the docs; tried in issue 2. The reply rule (D-091) holds either way | - |
+| A notice is signed with HMAC-SHA256 over `<time>.<raw text>`, in `X-Chatwoot-Signature: sha256=...`, with the time in `X-Chatwoot-Timestamp` | Tried and code | [trigger.rb](https://github.com/chatwoot/chatwoot/blob/v4.21.0/lib/webhooks/trigger.rb) |
+| The header `X-Chatwoot-Delivery` stays the same in a repeat, but the signature does not cover it | Tried and code | same file |
+| Each try gives up after 5 seconds unless set otherwise | Code | same file |
+| A bot's notice is repeated after 429 or 500, 3 tries in all. After any other answer, or none, it is not | Tried for 500 (one repeat seen) and 503; the rest is code | [webhook_job.rb](https://github.com/chatwoot/chatwoot/blob/v4.21.0/app/jobs/agent_bots/webhook_job.rb) |
+| A general webhook is not repeated | Tried for 500, and code | trigger.rb |
+| When a bot's notice fails for good, a waiting conversation is opened for the staff | Code | trigger.rb |
+| Message types: 0 customer, 1 outgoing (bot or staff, told apart by the sender), 2 activity, 3 automatic template | Tried and code | [message.rb](https://github.com/chatwoot/chatwoot/blob/v4.21.0/app/models/message.rb) |
+| The bot's key replies, writes private notes, assigns and opens one conversation; listing messages, contacts, staff, inboxes and webhooks is refused | Tried | - |
+| No read-only key was found; a staff account's key reads everything and can write | Tried for reading and replying | - |
+| The reply code has no check for a repeated request | Code | [message_builder.rb](https://github.com/chatwoot/chatwoot/blob/v4.21.0/app/builders/messages/message_builder.rb) |
+| A customer is proven with HMAC-SHA256 of their number; the inbox can require it. It has no end date | Tried and code | [hmac_strategy.rb](https://github.com/chatwoot/chatwoot/blob/v4.21.0/app/services/contact_identity/strategies/hmac_strategy.rb) |
+| Notices to a private address need `SAFE_FETCH_ALLOW_PRIVATE_NETWORK=true` | Code; the trial ran with it set | `lib/safe_fetch.rb` |
+| All of Chatwoot used about 1 GB with hardly any load; its documentation asks for a server with 4 GB | Tried; the 4 GB is from the page | [Requirements](https://developers.chatwoot.com/self-hosted/deployment/requirements.md) |
+
+Intercom's facts, read 2026-12-23, are in this file's history; Intercom is no longer used (D-097).
 
 ## Tunnel
 

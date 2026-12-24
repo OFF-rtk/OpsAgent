@@ -107,7 +107,7 @@ GitHub Project "OpsAgent" (owned by OFF-rtk), every issue on it, Status field:
 - Agents move their own steps as the machine account, with the board helper (it calls `gh project item-edit`):
   `python .claude/skills/opsagent-sdlc/scripts/board.py move <issue> "<status>"`; `show` lists the board.
 - **Production verification**, until the hosted demo exists: the production-like local run (the same container images
-  built from `main`, production settings, its own database, Intercom through a tunnel). Afterwards: the hosted demo,
+  built from `main`, production settings, its own database, Chatwoot beside it). Afterwards: the hosted demo,
   deployed from `main` after each merge.
 - A question to the developer always goes on the issue as a comment, all questions at once, each with a recommended
   answer. Not on the PR: only an answer on the issue moves the card back.

@@ -84,11 +84,11 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-076 | PostgreSQL for everything stored: records, job queue, word search and meaning search (pgvector) | Accepted |
 | D-077 | No agent framework: our own loop on the model provider's own Python library; official MCP SDK for the outside door | Accepted |
 | D-078 | Open models through OpenRouter: gpt-oss-120b first, compared with gpt-oss-20b and Claude Haiku 5.5 (on the developer's own credit); Gemini's free plan for daily work on made-up tickets only; Voyage for embeddings and re-ranking | Accepted |
-| D-079 | Outside services: Stripe test mode, GitHub issues, and Intercom (free developer workspace) as the real helpdesk, online as well | Accepted |
-| D-080 | Hosted demo: screen on Vercel, API and worker on Fly.io, database on Neon; machines stop when idle so the link lasts; links on the developer's domain | Accepted |
+| D-079 | Outside services: Stripe test mode, GitHub issues, and Intercom (free developer workspace) as the real helpdesk, online as well | Accepted, helpdesk replaced by D-097 |
+| D-080 | Hosted demo: screen on Vercel, API and worker on Fly.io, database on Neon; machines stop when idle so the link lasts; links on the developer's domain | Superseded by D-098 |
 | D-081 | Quality tools: uv, pytest, Playwright, Ruff, Pyright, import-linter, GitHub Actions; our own records instead of a tracing service | Accepted |
-| D-082 | Budget: about 2,000 rupees over two months plus $4.80 of Claude credit; free plans day to day, one $10 OpenRouter purchase for every paid run, a demo link under about 100 rupees a month | Accepted |
-| D-083 | Channel: customers write in the helpdesk's chat window (Intercom); replaces D-019's email | Accepted |
+| D-082 | Budget: about 2,000 rupees over two months plus $4.80 of Claude credit; free plans day to day, one $10 OpenRouter purchase for every paid run, a demo link under about 100 rupees a month | Accepted, limit and hosting changed by D-099 |
+| D-083 | Channel: customers write in the helpdesk's chat window (Intercom); replaces D-019's email | Accepted; the window is Chatwoot's (D-097) |
 | D-084 | Repository public; main protected: PRs only, 1 approval, no bypass, admins included | Accepted |
 | D-085 | Agents work as a machine account; OFF-rtk answers, reviews, approves and merges | Accepted |
 | D-086 | GitHub board: Todo, In progress, Needs input, Testing, QA, Production verification, Done | Accepted |
@@ -100,8 +100,12 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-092 | A job is taken for 60 seconds, tried 7 times over about 53 minutes, one at a time per conversation | Accepted |
 | D-093 | Message texts are not stored until something needs them | Accepted |
 | D-094 | Two Python projects in one repository, one image for API and worker; Python 3.14, PostgreSQL 18 | Accepted |
-| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Accepted |
+| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Accepted, narrowed by D-100 once that is accepted |
 | D-096 | Checks on every PR run without any key; the developer makes them required once they exist | Accepted |
+| D-097 | Helpdesk: Chatwoot, open source and run by us, instead of Intercom | Accepted |
+| D-098 | Hosted demo: everything on one rented server, only in months of applying; a lasting page with a recording | Accepted |
+| D-099 | Budget: about 2,500 rupees over two months, server included | Accepted |
+| D-100 | How OpsAgent connects to Chatwoot: the bot's notices, two keys, the message number against repeats, no tunnel on the laptop | Proposed |
 
 ---
 
@@ -1022,7 +1026,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 - **Left for their milestones**: the small model and where it is trained (D-062), and the decision model (D-052).
 
 ## D-079: Outside services
-- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (D-010, changed 2026-12-21: the developer rejected a fake helpdesk in the online demo).
+- **Decided**: developer, 2026-12-21. **Status**: Accepted; its helpdesk is replaced by D-097 (Intercom refused the workspace). Stripe and GitHub stay. History: Proposed (D-010, changed 2026-12-21: the developer rejected a fake helpdesk in the online demo).
 - **Decision**: billing is **Stripe** in test mode; engineering issues are **GitHub** issues. The helpdesk is
   **Intercom**, in its free developer workspace, on the laptop and online. The fake startup app carries Intercom's chat
   window: a visitor writes there as a customer, and the agent's answer comes back in the same window. This keeps
@@ -1045,7 +1049,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   host).
 
 ## D-080: Hosting
-- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (D-010, changed 2026-12-21 for Next.js, then for a lasting link on the developer's domain).
+- **Decided**: developer, 2026-12-21. **Status**: Superseded by D-098. History: Proposed (D-010, changed 2026-12-21 for Next.js, then for a lasting link on the developer's domain).
 - **Decision**: the screen on **Vercel**'s free plan. API, worker and fake startup app on **Fly.io**, databases on
   **Neon**. The link stays up for good: each Fly machine stops when nobody uses it and starts again when the link is
   opened (a few seconds' wait on the first visit). The worker starts when a ticket arrives and stops when the queue is
@@ -1080,7 +1084,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   is part of what the project shows).
 
 ## D-082: Budget
-- **Decided**: developer, 2026-12-21. **Status**: Accepted. History: Proposed (2026-12-21; raised the same day, then moved to OpenRouter). The limit is the developer's; the
+- **Decided**: developer, 2026-12-21. **Status**: Accepted; the limit and the hosting cost are changed by D-099. History: Proposed (2026-12-21; raised the same day, then moved to OpenRouter). The limit is the developer's; the
   plan for keeping it is proposed.
 - **Limit**: about 2,000 rupees over the next two months, plus about $4.80 of the developer's own Claude credit. 2,000
   rupees is about $21.60 at 92.5 rupees to the dollar (mid-December 2026).
@@ -1118,7 +1122,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   than the credit).
 
 ## D-083: Channel: the helpdesk's chat window
-- **Decided**: developer, 2026-12-21 (accepted with D-079). **Status**: Accepted. Supersedes D-019's channel.
+- **Decided**: developer, 2026-12-21 (accepted with D-079). **Status**: Accepted; the window is now Chatwoot's (D-097), the rest stands. Supersedes D-019's channel.
 - **Decision**: customers write in the helpdesk's chat window (Intercom's, D-079) inside the fake startup app,
   signed in as one of a few ready-made demo customers. Each conversation is handled as a ticket: the worker picks
   it up and the reply is posted on that conversation, which the helpdesk shows in the same window. No promise of a
@@ -1323,7 +1327,7 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   checked).
 
 ## D-095: The tunnel for local work
-- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted. Fills in D-032 and D-067.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted; D-100 (proposed) narrows it to showing the demo from the laptop. Fills in D-032 and D-067.
 - **Decision**: Cloudflare's quick tunnel, started with everything else. OpsAgent does not know which tunnel is used.
 - **Why**: free and without an account. The price: its address changes at each start, so the developer pastes the new one
   into Intercom each time.
@@ -1339,3 +1343,98 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 - **Why**: the repository is public, so anyone can open a PR; a check that holds no key has nothing to steal.
 - **Rejected**: tests against the real Intercom on every PR (needs a key, and fails when Intercom does); one job for
   everything (slower, and "red" says less).
+
+## D-097: The helpdesk is Chatwoot, run by us
+- **Decided**: developer, 2026-12-25, after a trial. **Status**: Accepted. Replaces the helpdesk of D-079; in D-083 the
+  chat window is now Chatwoot's.
+- **Decision**: the helpdesk is **Chatwoot**, the open-source community edition, in containers that we start ourselves:
+  on the laptop, and on the demo's server (D-098). The version is pinned; the trial used 4.21.0.
+- **Why**: Intercom refused the developer workspace, and could not say whether a public demo is allowed. Chatwoot is a real
+  helpdesk with a chat window and an inbox, costs nothing, and nobody has to approve us.
+- **Tried on the laptop, 2026-12-25**, with invented customers and through Chatwoot's API:
+
+  | Ability | Result |
+  |---|---|
+  | A signed notice when a customer writes | Worked, 0.4 seconds; a changed text no longer fits the signature |
+  | Read a conversation, reply, write a private note, assign to a person | Worked; the customer does not see the note |
+  | Tell the customer, OpsAgent, staff and automatic messages apart | Worked; each is marked differently |
+  | Know which customer it is | Worked; a missing or wrong proof was refused, and each customer saw only their own messages |
+  | A key that can only read | **Not available** (D-100) |
+  | Memory | About 1 GB for all of Chatwoot, with hardly any load |
+
+- **Not tried**: the chat window in a browser, the way through a tunnel, and heavier load.
+- **Rejected**: Jira Service Management (D-079's backup; made for internal IT help, and a different chat experience);
+  Chatwoot's own cloud (its free plan has had no API or webhooks since 16 July 2026; the plan with them costs $19 per agent a
+  month); building a copy of a helpdesk ourselves (does not show that the agent works with a real product, D-079).
+- **Known limits**: we look after it ourselves (updates, backups, memory), and employers know the names Intercom and Zendesk
+  better. The adapter (D-053) keeps a later change of helpdesk small.
+
+## D-098: The hosted demo on one server
+- **Decided**: developer, 2026-12-25. **Status**: Accepted. Supersedes D-080.
+- **Decision**: Chatwoot, OpsAgent, both databases, the demo app and the approval screen run on **one server**, with the same
+  containers as on the laptop.
+  1. **While building**: the laptop, at no cost. To show it to someone, a tunnel.
+  2. **While applying for jobs**: a rented server. First choice is AWS on a new account's free credit. If that does not work
+     out: OVHcloud's VPS-2 (8 GB, 4 cores, Mumbai) for one month.
+  3. **Always**: a free page (Vercel) with a recorded walkthrough. The link on the résumé goes to this page, which points to
+     the live demo while the server runs.
+- **Why**: Chatwoot needs a server with memory anyway, and the rest fits beside it. One setup everywhere means that what is
+  tested is what is shown, and no part sleeps.
+- **What it changes from D-080**: the *page* lasts for good, the live demo does not.
+- **What stays from D-080**: the daily cap on demo tickets and spend, the limit per visitor, the ready-made demo customers,
+  and the message that the demo is resting.
+- **Prices** (read 2026-12-24 and 25): VPS-2 953 rupees for one month without commitment, about 1,125 with 18% GST. AWS: $100
+  of credit, up to $200, for 6 months **from the day the account is opened**, so it is opened only when applying starts.
+- **Estimate, not measured**: 3.5 to 5.5 GB of the 8 GB. Measured before anything is rented. If 8 GB is too small, VPS-3
+  (12 GB, about 1,621 rupees with GST) is a new question for the developer.
+- **Not checked**: whether OVHcloud takes UPI or the developer's debit card, and whether AWS accepts the account.
+- **Rejected**: D-080's Vercel, Fly.io and Neon together (three hosts to learn, and none for Chatwoot's memory); a server all
+  year (mostly idle); Hostinger (24 months paid upfront).
+- **Known limits**: if the server fails, everything fails; each part gets a memory limit so that one cannot starve the rest.
+  We keep the server safe ourselves: only the web ports and SSH open, automatic updates, setup kept in scripts. OpsAgent has
+  its own database, network and keys, apart from Chatwoot's.
+
+## D-099: The budget with a server in it
+- **Decided**: developer, 2026-12-25. **Status**: Accepted. Changes the limit and the hosting line of D-082; its rules on free
+  plans, testing and the OpenRouter purchase stand.
+- **Limit**: about **2,500 rupees over two months**, plus the Claude credit of D-082.
+
+  | Item | Rupees |
+  |---|---|
+  | $10 of OpenRouter credit, once, not before 30 December 2026 | about 1,005, or 1,185 if GST is added |
+  | One month of VPS-2, only if AWS's credit does not work out | about 1,125 |
+  | Chatwoot | 0 |
+  | **Total** | **about 2,130 to 2,310** |
+
+- **What it means**: a second month of rented server does not fit (about 3,435 in total). That month runs on AWS's credit or
+  on the laptop.
+- **Rules**: OpenRouter's automatic top-up stays off. The demo gets its own OpenRouter key, with a spending limit if there is
+  one. Nothing is bought without the developer's yes, and milestone 1 buys nothing.
+- **Rejected**: Groq as the main route for gpt-oss-120b. It is open to the developer again, but costs $0.33 / $0.71 per
+  million tokens against $0.03 / $0.15 at OpenRouter's cheapest host (read 2026-12-25), and our tickets are mostly input. It
+  stays possible for a fast live demo.
+
+## D-100: How OpsAgent connects to Chatwoot
+- **Proposed**: agent, 2026-12-25, from the trial and Chatwoot's code at version 4.21.0. **Status**: Proposed, waiting for
+  the developer. Fills in D-032, D-074 and D-091; narrows D-095.
+- **Decision**:
+  1. **Notices come from Chatwoot's bot, not from its general webhooks.** OpsAgent is an "agent bot" of the inbox. Chatwoot
+     repeats a bot's notice when our answer is 429 or 500, 3 tries in all; a general webhook is never repeated. So when we
+     cannot save, we answer **500**; 503 is not repeated (tried).
+  2. **A repeat is recognised by the customer's message number**, which is inside the signed text. Rejected: the header
+     `X-Chatwoot-Delivery`, because the signature does not cover it, so a copied notice could carry a new one.
+  3. **A notice signed more than 5 minutes ago is refused.** The time is part of what is signed, and each new try is signed
+     again.
+  4. **Two keys.** The bot's key replies, writes notes and assigns; it cannot list messages, contacts, staff or settings.
+     Reading needs the key of a staff account made only for that, "OpsAgent reader". **That key could also write**, so here
+     D-074's second layer is missing: only the reading code gets it, and a test proves that the reading code sends nothing.
+  5. **No tunnel for building.** Chatwoot and OpsAgent run on the same laptop and reach each other directly. For this,
+     Chatwoot needs `SAFE_FETCH_ALLOW_PRIVATE_NETWORK=true`. A tunnel is needed only to show the demo to someone else.
+  6. **The customer's proof** is a code our server makes from the customer's number (HMAC-SHA256), and the inbox refuses
+     anyone without it. It does not expire, unlike Intercom's token. Known limit: a stolen code works until the inbox's secret
+     is changed.
+- **Known limit, and a proposal**: Chatwoot gives up within seconds, and at once when nothing answers. A message written while
+  our API is off is therefore not answered, although it is still in Chatwoot. The regular check that finds such messages
+  is planned for milestone 4 (roadmap); proposed: bring it forward to milestone 2.
+- **Rejected**: reading with the bot's key alone (it shows only the newest message, which can be a staff note or an automatic
+  one, so the rule of D-091 could not be kept).
