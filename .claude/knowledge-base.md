@@ -83,6 +83,9 @@ ticket compared with a human; time to first response and to resolution.
 | Settings read from the environment; database scripts | `backend/src/opsagent/settings.py`; `backend/migrations/` |
 | Module borders (D-066) | `backend/pyproject.toml`, under `tool.importlinter` |
 | What starts on the laptop: for now the database, which the tests need too | `compose.yaml` |
+| Chatwoot, the helpdesk (D-097): starting it, its invented company and its keys | `helpdesk/`; start with its `README.md` |
+| What Chatwoot really does, tried and dated; the script that tries it, and its answers as test examples | `docs/integrations/chatwoot.md`; `trials/chatwoot/` |
+| The names of all settings | `.env.example` |
 | The checks on every PR (D-096) | `.github/workflows/ci.yml` |
 | Architecture; where its facts and patterns come from | `docs/architecture/`, `docs/architecture/sources.md` |
 | System design study path and topic logs (developer's learning, improvement points) | `docs/learning/system-design-study.md` |
@@ -107,6 +110,6 @@ ticket compared with a human; time to first response and to resolution.
   (D-086, D-087). The developer's SDLC inputs are in `sdlc.md` and D-084 to D-088.
 - Milestone 0, the working method itself (`specs/001-working-method/plan.md`): the decisions, the board automation and
   the opsagent-sdlc plugin (D-088) are built; its skills came last.
-- Now (2026-12-23): milestone 1, the walking skeleton (`specs/002-walking-skeleton/`): one Intercom message in, one fixed
-  reply out, no model yet (D-090). Its backend project and the checks on every PR come first (issue 20). What follows is
-  in `specs/roadmap.md`, a draft order.
+- Now (2026-12-23): milestone 1, the walking skeleton (`specs/002-walking-skeleton/`): one customer message in, one
+  fixed reply out, no model yet (D-090). The backend project and the checks on every PR (issue 20) and Chatwoot on the
+  laptop (issue 19) come first. What follows is in `specs/roadmap.md`, a draft order.

@@ -1363,7 +1363,8 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   | A key that can only read | **Not available** (D-100) |
   | Memory | About 1 GB for all of Chatwoot, with hardly any load |
 
-- **Not tried**: the chat window in a browser, the way through a tunnel, and heavier load.
+- **Not tried**: the way through a tunnel, and heavier load. The chat window in a browser works (tried 2026-12-27, issue 19;
+  `docs/integrations/chatwoot.md`).
 - **Rejected**: Jira Service Management (D-079's backup; made for internal IT help, and a different chat experience);
   Chatwoot's own cloud (its free plan has had no API or webhooks since 16 July 2026; the plan with them costs $19 per agent a
   month); building a copy of a helpdesk ourselves (does not show that the agent works with a real product, D-079).

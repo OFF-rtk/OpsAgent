@@ -1,0 +1,96 @@
+# Chatwoot, the helpdesk (D-097): another company's product, run by us. It is kept apart from OpsAgent's own compose.yaml.
+# Start it with `python helpdesk/start.py`, which also creates the invented company and its keys. See README.md.
+name: opsagent-helpdesk  # the same in every worktree, so there is one Chatwoot and not one per folder
+
+x-chatwoot: &chatwoot
+  image: chatwoot/chatwoot:v4.21.0-ce
+  environment: &settings
+    RAILS_ENV: production
+    NODE_ENV: production
+    INSTALLATION_ENV: docker
+    RAILS_LOG_TO_STDOUT: "true"
+    SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:?run helpdesk/start.py, it makes this key}
+    FRONTEND_URL: http://localhost:3000
+    FORCE_SSL: "false"
+    ENABLE_ACCOUNT_SIGNUP: "false"
+    DISABLE_TELEMETRY: "true"
+    POSTGRES_HOST: postgres
+    POSTGRES_DATABASE: chatwoot
+    POSTGRES_USERNAME: postgres
+    POSTGRES_PASSWORD: local-only  # no secret: neither database has a port outside this file's own network
+    REDIS_URL: redis://redis:6379
+    # Chatwoot refuses to send notices to a private address, and OpsAgent is on one (D-100).
+    SAFE_FETCH_ALLOW_PRIVATE_NETWORK: "true"
+    # Few threads: one person uses it, and every thread costs memory.
+    WEB_CONCURRENCY: "0"
+    RAILS_MAX_THREADS: "5"
+    SIDEKIQ_CONCURRENCY: "5"
+  volumes:
+    - files:/app/storage
+  extra_hosts:
+    - host.docker.internal:host-gateway  # how Chatwoot finds a program that runs on this computer
+
+services:
+  # Makes or updates the tables, then ends.
+  prepare:
+    <<: *chatwoot
+    command: ["bundle", "exec", "rails", "db:chatwoot_prepare"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    mem_limit: 1400m
+
+  # The pages, the chat window and the API.
+  rails:
+    <<: *chatwoot
+    # A stop can leave the number of the old process behind, and Rails then refuses to start.
+    command: ["sh", "-c", "rm -f tmp/pids/server.pid && exec bundle exec rails server -b 0.0.0.0 -p 3000"]
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+    mem_limit: 1400m
+
+  # The background work: it sends the notices.
+  sidekiq:
+    <<: *chatwoot
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+    mem_limit: 1400m
+
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg16
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_PASSWORD: local-only
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP: while the image sets itself up, it already answers on its socket, and then restarts.
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+    mem_limit: 768m
+
+  redis:
+    image: redis:8.12.2-alpine
+    volumes:
+      - queue:/data  # notices that wait to be sent survive a restart
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+    mem_limit: 128m
+
+volumes:
+  database:
+  files:
+  queue:
