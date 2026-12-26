@@ -1,0 +1,60 @@
+[project]
+name = "opsagent"
+version = "0.1.0"
+description = "OpsAgent's backend: the API and, later, the worker"
+requires-python = ">=3.14,<3.15"  # D-094
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.168.4",
+    "psycopg[binary]>=3.3.11",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.pytest]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]  # errors, unused or missing names, import order, likely bugs, old syntax
+
+[tool.pyright]
+include = ["src", "tests", "migrations"]
+typeCheckingMode = "strict"
+
+# Module borders (D-066). `uv run lint-imports` checks them.
+[tool.importlinter]
+root_package = "opsagent"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Nothing imports from a process, and every module has its layer"
+type = "layers"
+containers = ["opsagent"]
+exhaustive = true  # a new module fails the check until it is placed here
+# A layer may import from the layers below it, never from above. ":" means that neighbours may import each other.
+layers = [
+    "api",
+    "records : settings",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only the Intercom client calls other systems"
+type = "forbidden"
+source_modules = ["opsagent"]
+forbidden_modules = ["httpx", "httpx2"]  # issue 23 adds the client, as the one exception
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "import-linter>=2.18",
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

@@ -163,7 +163,8 @@ QA, Production verification) and what the agents will do next. Then do it.
 - **Never**: merge; push to `main`; force-push; delete branches others may use; change branch protection,
   secrets, settings, collaborators or visibility.
 - **Server-side enforcement** (set up by the developer 2026-12-21, D-084): `main` takes changes only through PRs with
-  the developer's approval, admins included. Required CI checks are added once CI exists.
+  the developer's approval, admins included. The checks of
+  `.github/workflows/ci.yml` (D-096) become required once the developer adds them there.
 
 ## Gates
 | Gate | When | Who |

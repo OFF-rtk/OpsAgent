@@ -1,0 +1,22 @@
+# Everything OpsAgent needs on a laptop. For now only the database; the tests use it too, here and in CI.
+name: opsagent  # the same in every worktree, so there is one database and not one per folder
+
+services:
+  database:
+    image: postgres:18  # D-094
+    environment:
+      POSTGRES_USER: opsagent
+      POSTGRES_PASSWORD: local-only  # no secret: the port below is open to this computer only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: while the image sets itself up, it already answers on its socket, and then restarts.
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=opsagent"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  database:

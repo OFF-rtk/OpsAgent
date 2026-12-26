@@ -1,6 +1,7 @@
 # Knowledge base: OpsAgent (working name)
 
-Last updated: 2026-12-23. The working method is built (milestone 0); the product itself is not started.
+Last updated: 2026-12-23. The working method is built (milestone 0); of the product, only the
+empty backend exists.
 If code and this file disagree, the code wins: fix this file in the same PR.
 
 ## What it is
@@ -78,6 +79,11 @@ ticket compared with a human; time to first response and to resolution.
 | Milestone specs and plans | `specs/<NNN-name>/` |
 | Roadmap: the draft order of the milestones, with the user stories each one finishes | `specs/roadmap.md` |
 | An issue's code trace and tasks | `specs/<NNN-name>/issues/<issue>-<slug>/` |
+| OpsAgent itself: the API and, later, the worker (D-094) | `backend/`; start with `src/opsagent/api.py` |
+| Settings read from the environment; database scripts | `backend/src/opsagent/settings.py`; `backend/migrations/` |
+| Module borders (D-066) | `backend/pyproject.toml`, under `tool.importlinter` |
+| What starts on the laptop: for now the database, which the tests need too | `compose.yaml` |
+| The checks on every PR (D-096) | `.github/workflows/ci.yml` |
 | Architecture; where its facts and patterns come from | `docs/architecture/`, `docs/architecture/sources.md` |
 | System design study path and topic logs (developer's learning, improvement points) | `docs/learning/system-design-study.md` |
 | PR template | `.github/pull_request_template.md` |
@@ -101,4 +107,5 @@ ticket compared with a human; time to first response and to resolution.
 - Milestone 0, the working method itself (`specs/001-working-method/plan.md`): the decisions, the board automation and
   the opsagent-sdlc plugin (D-088) are built; its skills came last.
 - Now (2026-12-23): milestone 1, the walking skeleton (`specs/002-walking-skeleton/`): one Intercom message in, one fixed
-  reply out, no model yet (D-090). What follows is in `specs/roadmap.md`, a draft order.
+  reply out, no model yet (D-090). Its backend project and the checks on every PR come first (issue 20). What follows is
+  in `specs/roadmap.md`, a draft order.
