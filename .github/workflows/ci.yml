@@ -86,8 +86,10 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 0.14.0
-      # Both folders are named: pytest skips folders that start with a dot.
-      - run: uv run --python 3.14 --with pytest==9.2.0 pytest .claude/skills/opsagent-sdlc/tests .github/scripts
+      # Every folder is named: pytest skips folders that start with a dot. The last two start and try Chatwoot (D-097).
+      - run: >-
+          uv run --python 3.14 --with pytest==9.2.0
+          pytest .claude/skills/opsagent-sdlc/tests .github/scripts helpdesk trials/chatwoot
 
   committed-keys:
     name: Committed keys
