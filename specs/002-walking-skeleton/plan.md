@@ -1,8 +1,8 @@
 # Implementation Plan: Walking skeleton
 
 **Status**: approved by the developer, 2026-12-23
-**Changed**: 2026-12-25, Chatwoot instead of Intercom (D-097, approved by the developer) and the details of D-100 (proposed;
-accepted when the developer merges this change)
+**Changed**: 2026-12-25, Chatwoot instead of Intercom (D-097) and how OpsAgent connects to it (D-100); both
+accepted by the developer, D-100 on 2026-12-26
 **Local branch**: `m1-walking-skeleton-plan` | **Base commit**: `0397f9a` | **Date**: 2026-12-23
 **Spec**: `spec.md` | **Trace brief**: none, there is no product code yet
 
@@ -290,7 +290,7 @@ compose.yaml (3, 8), .env.example (2), README.md (8)
 - **Chatwoot falls short somewhere the trial did not look.** The chat window in a browser is the main gap; issue 2 closes it
   before anything depends on it. Only the adapter and the demo page would change.
 - **The API is off while someone writes**: that reply never comes, although the message is still in Chatwoot. Chatwoot does
-  not try again when nothing answers (D-100). Accepted until the regular check exists; proposed for milestone 2.
+  not try again when nothing answers (D-100). Accepted until the regular check exists, in milestone 2.
 - **Chatwoot's own automatic messages**, such as asking for an email address, could look like answers and keep
   OpsAgent silent. They have a type of their own; US3/AS4 tests it.
 - **The working-method tests have only run on Windows so far.** If some fail on GitHub's Linux machines, issue 3 fixes them

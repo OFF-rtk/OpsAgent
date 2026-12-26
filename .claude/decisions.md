@@ -100,12 +100,12 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
 | D-092 | A job is taken for 60 seconds, tried 7 times over about 53 minutes, one at a time per conversation | Accepted |
 | D-093 | Message texts are not stored until something needs them | Accepted |
 | D-094 | Two Python projects in one repository, one image for API and worker; Python 3.14, PostgreSQL 18 | Accepted |
-| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Accepted, narrowed by D-100 once that is accepted |
+| D-095 | Cloudflare's quick tunnel for local work: no account, a new address at each start | Accepted, narrowed by D-100 |
 | D-096 | Checks on every PR run without any key; the developer makes them required once they exist | Accepted |
 | D-097 | Helpdesk: Chatwoot, open source and run by us, instead of Intercom | Accepted |
 | D-098 | Hosted demo: everything on one rented server, only in months of applying; a lasting page with a recording | Accepted |
 | D-099 | Budget: about 2,500 rupees over two months, server included | Accepted |
-| D-100 | How OpsAgent connects to Chatwoot: the bot's notices, two keys, the message number against repeats, no tunnel on the laptop | Proposed |
+| D-100 | How OpsAgent connects to Chatwoot: the bot's notices, two keys, the message number against repeats, no tunnel on the laptop | Accepted |
 
 ---
 
@@ -1327,7 +1327,8 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   checked).
 
 ## D-095: The tunnel for local work
-- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted; D-100 (proposed) narrows it to showing the demo from the laptop. Fills in D-032 and D-067.
+- **Decided**: developer, 2026-12-23, with milestone 1's plan. **Status**: Accepted; narrowed by
+  D-100 to showing the demo from the laptop. Fills in D-032 and D-067.
 - **Decision**: Cloudflare's quick tunnel, started with everything else. OpsAgent does not know which tunnel is used.
 - **Why**: free and without an account. The price: its address changes at each start, so the developer pastes the new one
   into Intercom each time.
@@ -1415,8 +1416,8 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   stays possible for a fast live demo.
 
 ## D-100: How OpsAgent connects to Chatwoot
-- **Proposed**: agent, 2026-12-25, from the trial and Chatwoot's code at version 4.21.0. **Status**: Proposed, waiting for
-  the developer. Fills in D-032, D-074 and D-091; narrows D-095.
+- **Decided**: developer, 2026-12-26, by approving PR #32. **Status**: Accepted. History: proposed by the agent on 2026-12-25, from
+  the trial and Chatwoot's code at version 4.21.0. Fills in D-032, D-074 and D-091; narrows D-095.
 - **Decision**:
   1. **Notices come from Chatwoot's bot, not from its general webhooks.** OpsAgent is an "agent bot" of the inbox. Chatwoot
      repeats a bot's notice when our answer is 429 or 500, 3 tries in all; a general webhook is never repeated. So when we
@@ -1433,8 +1434,8 @@ decision is marked **Superseded by D-0xx**. Status: **Accepted** (decided by the
   6. **The customer's proof** is a code our server makes from the customer's number (HMAC-SHA256), and the inbox refuses
      anyone without it. It does not expire, unlike Intercom's token. Known limit: a stolen code works until the inbox's secret
      is changed.
-- **Known limit, and a proposal**: Chatwoot gives up within seconds, and at once when nothing answers. A message written while
+- **Known limit**: Chatwoot gives up within seconds, and at once when nothing answers. A message written while
   our API is off is therefore not answered, although it is still in Chatwoot. The regular check that finds such messages
-  is planned for milestone 4 (roadmap); proposed: bring it forward to milestone 2.
+  therefore moves from milestone 4 to milestone 2 (roadmap).
 - **Rejected**: reading with the bot's key alone (it shows only the newest message, which can be a staff note or an automatic
   one, so the rule of D-091 could not be kept).
