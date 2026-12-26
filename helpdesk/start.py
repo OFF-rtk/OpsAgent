@@ -1,4 +1,4 @@
-"""Starts Chatwoot on this computer and writes its keys into `.env`. Safe to run again. More: README.md beside this file.
+"""Starts Chatwoot on this computer and writes its keys into `.env`. Safe to run again. More: README.md here.
 
 It never prints a key, and never changes a value that `.env` already holds.
 """

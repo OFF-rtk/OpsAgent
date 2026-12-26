@@ -59,3 +59,26 @@ def chat(address: str, message: str, answer: Callable[[], str], picture: Path) -
             return True, f"Chromium {browser.version}: message written, reply seen in the same window"
         finally:
             browser.close()
+
+
+def inbox(chatwoot: str, email: str, password: str, conversation: str, texts: list[str], picture: Path) -> str:
+    """Signs in as the staff member, as the developer does, and looks for the texts in one conversation."""
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            tab = browser.new_page(viewport={"width": 1300, "height": 800})
+            tab.set_default_timeout(20_000)
+            tab.goto(f"{chatwoot}/app/login")
+            if not tab.url.endswith("/app/login"):
+                return f"no: Chatwoot shows {tab.url.removeprefix(chatwoot)} instead of its sign-in page"
+            tab.locator("input[type=password]").fill(password)
+            tab.locator("input").first.fill(email)
+            tab.keyboard.press("Enter")
+            tab.wait_for_url("**/accounts/**")
+            tab.goto(chatwoot + conversation)
+            for text in texts:
+                tab.get_by_text(text).first.wait_for()
+            tab.screenshot(path=picture)
+            return "yes"
+        finally:
+            browser.close()

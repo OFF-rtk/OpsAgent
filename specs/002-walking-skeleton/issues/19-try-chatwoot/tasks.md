@@ -30,8 +30,8 @@ test only checks that the record is complete and dated.
 
 ## Phase 4: Checks
 
-- [ ] T011 From nothing: remove Chatwoot's data, start, run the trial, run the start again on a filled `.env`
-- [ ] T012 The tests on the last commit; results in the PR
+- [X] T011 From nothing: remove Chatwoot's data, start, run the trial, run the start again on a filled `.env`
+- [X] T012 The tests on the last commit; results in the PR
 
 ## Coverage
 

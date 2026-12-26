@@ -371,6 +371,8 @@ class Trial:
         now = call("READER", "GET", path)[1]["meta"].get("assignee") or {}
         self.ability("assign", status == 200 and now.get("id") == staff, f"{status}, the conversation is Sam's")
 
+        self.in_the_inbox = (f"/app/accounts/{self.chatwoot.settings['CHATWOOT_ACCOUNT_ID']}{path}", [reply, note])
+
         as_staff = f"Written with the reader's key {self.run}"
         status, body = call("READER", "POST", f"/conversations/{bens}/messages", {"content": as_staff})
         self.ability(
@@ -500,6 +502,17 @@ class Trial:
         finally:
             server.shutdown()
         self.ability(name, worked, came_back)
+        try:
+            seen = browser.inbox(
+                settings["CHATWOOT_URL"],
+                "sam@example.com",
+                settings["CHATWOOT_STAFF_PASSWORD"],
+                *self.in_the_inbox,
+                self.out.folder / "inbox.png",
+            )
+        except Exception as error:
+            seen = f"no: {type(error).__name__}: {str(error).splitlines()[0]}"
+        self.answer("the staff member signs in and sees the reply and the note in the inbox", seen)
 
 
 def other_addresses_that_answer(port: int = 3000) -> list[str]:

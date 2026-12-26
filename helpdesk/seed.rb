@@ -29,6 +29,9 @@ bot = AgentBot.find_or_create_by!(account: account, name: 'OpsAgent')
 bot.update!(outgoing_url: INPUT['notices_to'])
 AgentBotInbox.find_or_create_by!(inbox: inbox) { |link| link.agent_bot = bot }
 
+# Without this, Chatwoot shows its form for a first account instead of the sign-in page, to anyone who opens it.
+Redis::Alfred.delete(Redis::Alfred::CHATWOOT_INSTALLATION_ONBOARDING)
+
 puts "RESULT #{{
   CHATWOOT_ACCOUNT_ID: account.id,
   CHATWOOT_BOT_TOKEN: bot.access_token.token,

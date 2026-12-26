@@ -2,7 +2,7 @@
 
 Chatwoot 4.21.0, community edition, started with `helpdesk/start.py` on the developer's laptop (Fedora Linux) and tried with
 `trials/chatwoot/trial.py`. All customers and texts were invented. The run counted here was on 2026-12-27 (UTC: the evening
-of the 26th), on an empty Chatwoot that had seen one run before; that run gave the same results.
+of the 26th), on a Chatwoot started from nothing. Earlier runs that evening gave the same results.
 
 ## The abilities
 
@@ -23,8 +23,8 @@ Only what the bot gets, and only after two of our answers. Tried with one custom
 
 | Our answer | The notice arrived | Seconds between |
 |---|---|---|
-| 500 | 3 times | 4.9 and 6.1 (another run: 3.8 and 4.4) |
-| 429 | 3 times | 4.6 and 6.1 (another run: 3.6 and 4.4) |
+| 500 | 3 times | 3.3 and 6.6 (another run: 4.9 and 6.1) |
+| 429 | 3 times | 9.7 and 4.6 (another run: 4.6 and 6.1) |
 | 503 | once | - |
 | 401 | once | - |
 | the connection ends without an answer | once | - |
@@ -57,8 +57,8 @@ With the number our server signed, as `sender.identifier` in the notice. A custo
 refused (401).
 
 ### How much memory does it use?
-About 1.1 GB after the trial, with one visitor at a time: background work 576 MB, pages and API 418 MB, PostgreSQL 82 MB,
-Redis 12 MB. The limits in `helpdesk/compose.yaml` add up to 3.6 GB.
+About 1.1 GB after the trial, with one visitor at a time: background work 574 MB, pages and API 444 MB, PostgreSQL 85 MB,
+Redis 7 MB. The limits in `helpdesk/compose.yaml` add up to 3.6 GB.
 
 ## Good to know for the next issues
 - **Order**: the times of messages are whole seconds, so several can be equal. The list comes in order, the newest last, and
@@ -68,6 +68,10 @@ Redis 12 MB. The limits in `helpdesk/compose.yaml` add up to 3.6 GB.
 - **Two spellings of one type**: a notice says `"incoming"`, `"outgoing"`, `"template"`; a conversation says 0, 1, 3.
 - **Command-line tools get an empty page** (204) for the chat window, because Chatwoot takes them for a search engine. Only a
   browser shows whether it works.
+- **A new Chatwoot shows a form for its first administrator** to anyone who opens it, even when accounts already exist.
+  `helpdesk/seed.rb` switches it off. On the rented server this must happen before the address is public.
+- **The staff's inbox works**: the staff member signed in with a browser and saw the reply, the note and the conversation
+  assigned to them.
 - **Only this laptop reaches it**: on every other address of the laptop, nothing answered on Chatwoot's port.
 
 ## Not tried

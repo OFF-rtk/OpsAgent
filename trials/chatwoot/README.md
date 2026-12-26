@@ -2,7 +2,7 @@
 
 `trial.py` takes OpsAgent's place for a minute: invented customers write, the notices arrive, and the script checks the
 signature, reads, replies, writes a private note and assigns to a person. It also answers some notices badly on purpose, to
-see which ones Chatwoot repeats. What came back is in [docs/integrations/chatwoot.md](../../docs/integrations/chatwoot.md).
+see which ones Chatwoot repeats, and looks into the inbox as the staff member. What came back is in [docs/integrations/chatwoot.md](../../docs/integrations/chatwoot.md).
 Run it again after every new version of Chatwoot.
 
 ## Run it
@@ -32,7 +32,7 @@ and run the trial with it:
 
 ## What it saves
 
-`last-run/`, which git ignores, gets the results, a picture of the chat window and Chatwoot's answers. The answers have every
+`last-run/`, which git ignores, gets the results, pictures of the chat window and of the staff's inbox, and Chatwoot's answers. The answers have every
 text, name, address and number replaced before they reach the disk. The ones worth keeping are in `examples/`, for the tests
 of later issues:
 

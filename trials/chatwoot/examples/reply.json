@@ -1,18 +1,18 @@
 {
-  "id": 9000021,
-  "content": "Replaced text 22",
+  "id": 9000019,
+  "content": "Replaced text 20",
   "inbox_id": 9000001,
-  "conversation_id": 9000013,
+  "conversation_id": 9000001,
   "message_type": 1,
   "content_type": "text",
   "status": "sent",
   "content_attributes": {},
-  "created_at": 1798312358,
+  "created_at": 1798312731,
   "private": false,
   "source_id": null,
   "sender": {
     "id": 9000001,
-    "name": "Replaced text 18",
+    "name": "Replaced text 16",
     "avatar_url": "",
     "type": "agent_bot"
   }
