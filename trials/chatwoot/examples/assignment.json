@@ -1,0 +1,13 @@
+{
+  "id": 9000001,
+  "account_id": 9000001,
+  "availability_status": "offline",
+  "auto_offline": true,
+  "confirmed": true,
+  "email": "person25@example.com",
+  "provider": "Replaced text 26",
+  "available_name": "Replaced text 27",
+  "name": "Replaced text 27",
+  "role": "administrator",
+  "thumbnail": ""
+}

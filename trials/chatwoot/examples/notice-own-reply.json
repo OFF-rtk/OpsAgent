@@ -1,0 +1,140 @@
+{
+  "account": {
+    "id": 9000001,
+    "name": "Replaced text 2"
+  },
+  "additional_attributes": {},
+  "content_attributes": {},
+  "content_type": "text",
+  "content": "Replaced text 22",
+  "conversation": {
+    "additional_attributes": {
+      "browser": {
+        "device_name": "Replaced text 6",
+        "browser_name": "Replaced text 4",
+        "platform_name": "Replaced text 6",
+        "browser_version": "Replaced text 5",
+        "platform_version": "Replaced text 7"
+      },
+      "referer": "https://example.com/9",
+      "initiated_at": {
+        "timestamp": "Replaced text 8"
+      },
+      "browser_language": null
+    },
+    "anonymous_caller": false,
+    "can_reply": true,
+    "channel": "Channel::WebWidget",
+    "contact_inbox": {
+      "id": 9000010,
+      "contact_id": 9000010,
+      "inbox_id": 9000001,
+      "source_id": "id-9000011",
+      "created_at": "2026-12-26T19:12:37.707Z",
+      "updated_at": "2026-12-26T19:12:37.731Z",
+      "hmac_verified": true,
+      "pubsub_token": "Replaced text 12"
+    },
+    "id": 9000013,
+    "inbox_id": 9000001,
+    "messages": [
+      {
+        "id": 9000021,
+        "content": "Replaced text 22",
+        "account_id": 9000001,
+        "inbox_id": 9000001,
+        "conversation_id": 9000013,
+        "message_type": 1,
+        "created_at": 1798312358,
+        "updated_at": "2026-12-26T19:12:38.125Z",
+        "private": false,
+        "status": "sent",
+        "source_id": null,
+        "content_type": "text",
+        "content_attributes": {},
+        "sender_type": "AgentBot",
+        "sender_id": 9000001,
+        "external_source_ids": {},
+        "additional_attributes": {},
+        "processed_message_content": "Replaced text 22",
+        "sentiment": {},
+        "conversation": {
+          "assignee_id": null,
+          "unread_count": 1,
+          "last_activity_at": 1798312358,
+          "last_message_at": 1798312358.1258528,
+          "contact_inbox": {
+            "source_id": "id-9000011"
+          }
+        },
+        "sender": {
+          "id": 9000001,
+          "name": "Replaced text 18",
+          "avatar_url": "",
+          "type": "agent_bot"
+        }
+      }
+    ],
+    "labels": [],
+    "meta": {
+      "sender": {
+        "additional_attributes": {},
+        "custom_attributes": {},
+        "email": null,
+        "id": 9000010,
+        "identifier": "id-9000015",
+        "name": "Replaced text 16",
+        "phone_number": null,
+        "thumbnail": "",
+        "blocked": false,
+        "contact_type": "Replaced text 17",
+        "type": "contact",
+        "company_id": null
+      },
+      "assignee": {
+        "id": 9000001,
+        "name": "Replaced text 18",
+        "avatar_url": "",
+        "type": "agent_bot"
+      },
+      "assignee_type": "AgentBot",
+      "team": null,
+      "hmac_verified": true,
+      "participant_ids": []
+    },
+    "status": "pending",
+    "custom_attributes": {},
+    "snoozed_until": null,
+    "unread_count": 1,
+    "first_reply_created_at": null,
+    "priority": null,
+    "waiting_since": 1798312357,
+    "agent_last_seen_at": 0,
+    "contact_last_seen_at": 0,
+    "last_activity_at": 1798312358,
+    "last_message_at": 1798312358.1258528,
+    "timestamp": 1798312358,
+    "created_at": 1798312357,
+    "updated_at": 1798312358.1272886,
+    "account": {
+      "id": 9000001,
+      "name": "Replaced text 2"
+    }
+  },
+  "created_at": "2026-12-26T19:12:38.125Z",
+  "id": 9000021,
+  "inbox": {
+    "id": 9000001,
+    "name": "Replaced text 19"
+  },
+  "message_type": "outgoing",
+  "private": false,
+  "sender": {
+    "id": 9000001,
+    "name": "Replaced text 18",
+    "type": "agent_bot"
+  },
+  "source_id": null,
+  "status": "sent",
+  "event": "message_created"
+}

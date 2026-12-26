@@ -1,0 +1,115 @@
+{
+  "payload": [
+    {
+      "id": 9000014,
+      "content": "Replaced text 3",
+      "inbox_id": 9000001,
+      "conversation_id": 9000013,
+      "message_type": 0,
+      "content_type": "text",
+      "status": "sent",
+      "content_attributes": {
+        "in_reply_to": null
+      },
+      "created_at": 1798312357,
+      "private": false,
+      "source_id": null,
+      "sender": {
+        "additional_attributes": {},
+        "custom_attributes": {},
+        "email": null,
+        "id": 9000010,
+        "identifier": "id-9000015",
+        "name": "Replaced text 16",
+        "phone_number": null,
+        "thumbnail": "",
+        "blocked": false,
+        "contact_type": "Replaced text 17",
+        "type": "contact",
+        "company_id": null
+      }
+    },
+    {
+      "id": 9000028,
+      "content": "Replaced text 29",
+      "inbox_id": 9000001,
+      "conversation_id": 9000013,
+      "message_type": 3,
+      "content_type": "text",
+      "status": "sent",
+      "content_attributes": {},
+      "created_at": 1798312357,
+      "private": false,
+      "source_id": null
+    },
+    {
+      "id": 9000030,
+      "content": "Replaced text 31",
+      "inbox_id": 9000001,
+      "conversation_id": 9000013,
+      "message_type": 3,
+      "content_type": "input_email",
+      "status": "sent",
+      "content_attributes": {},
+      "created_at": 1798312357,
+      "private": false,
+      "source_id": null
+    },
+    {
+      "id": 9000021,
+      "content": "Replaced text 22",
+      "inbox_id": 9000001,
+      "conversation_id": 9000013,
+      "message_type": 1,
+      "content_type": "text",
+      "status": "sent",
+      "content_attributes": {},
+      "created_at": 1798312358,
+      "private": false,
+      "source_id": null,
+      "sender": {
+        "id": 9000001,
+        "name": "Replaced text 18",
+        "avatar_url": "",
+        "type": "agent_bot"
+      }
+    },
+    {
+      "id": 9000023,
+      "content": "Replaced text 24",
+      "inbox_id": 9000001,
+      "conversation_id": 9000013,
+      "message_type": 1,
+      "content_type": "text",
+      "status": "sent",
+      "content_attributes": {},
+      "created_at": 1798312358,
+      "private": true,
+      "source_id": null,
+      "sender": {
+        "id": 9000001,
+        "name": "Replaced text 18",
+        "avatar_url": "",
+        "type": "agent_bot"
+      }
+    },
+    {
+      "id": 9000032,
+      "content": "Replaced text 33",
+      "inbox_id": 9000001,
+      "conversation_id": 9000013,
+      "message_type": 2,
+      "content_type": "text",
+      "status": "sent",
+      "content_attributes": {
+        "activity": {
+          "type": "conversation_status_changed",
+          "status": "open"
+        }
+      },
+      "created_at": 1798312358,
+      "private": false,
+      "source_id": null
+    }
+  ]
+}

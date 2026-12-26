@@ -1,0 +1,19 @@
+{
+  "id": 9000023,
+  "content": "Replaced text 24",
+  "inbox_id": 9000001,
+  "conversation_id": 9000013,
+  "message_type": 1,
+  "content_type": "text",
+  "status": "sent",
+  "content_attributes": {},
+  "created_at": 1798312358,
+  "private": true,
+  "source_id": null,
+  "sender": {
+    "id": 9000001,
+    "name": "Replaced text 18",
+    "avatar_url": "",
+    "type": "agent_bot"
+  }
+}
