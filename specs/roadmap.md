@@ -10,13 +10,13 @@ it; some start earlier.
 |---|---|---|
 | 0 | Working method (`001-working-method`) | none |
 | 1 | Walking skeleton: a message in, a fixed reply out (`002-walking-skeleton`) | none |
-| 2 | Test tickets and version comparison, first used on picking the ticket type | 4 |
+| 2 | Test tickets and version comparison, first used on picking the ticket type; the check for missed messages (D-100) | 4 |
 | 3 | How-to questions answered from help articles | 2 |
 | 4 | Billing look-ups (read-only) and clean handover to a person | 7 |
 | 5 | Refund proposals judged by fixed rules, under attack tickets; no money moves | 3 |
 | 6 | Approval screen, and the refund made exactly once | 1 |
 | 7 | Shadow mode: replay a month of past tickets, with the report | 5 |
-| 8 | Hosted demo with visitor limits (D-080) | none |
+| 8 | Hosted demo with visitor limits (D-098) | none |
 | 9 | The lead's controls: sending modes, limits, reminders | 9 |
 | 10 | Account, bug and usage questions | 6 |
 | 11 | Plan changes and cancellations | 8 |
@@ -33,6 +33,7 @@ it; some start earlier.
 - **Stories 10 and 12 go together**: both read the records of one ticket.
 
 ## Known limits
-- At about a week each, the whole list takes about three months. The budget in D-082 covers two, which ends around
+- At about a week each, the whole list takes about three months. The budget in D-099 covers two, which ends around
   milestone 8.
-- The regular check for messages that never arrived (part of FR-001) is suggested for milestone 4.
+- The regular check for messages that never arrived (part of FR-001) is part of milestone 2, moved forward
+  from milestone 4 because Chatwoot does not repeat a notice when nothing answers (D-100).

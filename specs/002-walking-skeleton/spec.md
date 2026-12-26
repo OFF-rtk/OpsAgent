@@ -7,7 +7,8 @@
 
 ## The milestone, as approved
 
-These words are the approved ones, so they name some products. The rest of this spec does not.
+These words are the approved ones, so they name some products. The rest of this spec does not. **Since 2026-12-25 the
+helpdesk is Chatwoot (D-097)**: read it where Intercom is named.
 
 **Goal:** A customer writes in the demo company's chat window and OpsAgent answers in the same window. The message
 passes through every basic part: Intercom, our API, the database, a queued job, the worker, and back. The reply is a
@@ -47,9 +48,9 @@ fixed text with no AI model yet, so what we prove is that the path works and los
 - Q: Is the customer's text stored? → A: no, only which conversation and message it was. Nothing reads the text yet, and
   what is not stored needs no deletion. (agent-resolved: D-072 sets deletion times; nothing needs the text until a later
   milestone)
-- Q: What if OpsAgent itself cannot be reached when the helpdesk sends a notice? → A: the helpdesk tries once more after
-  about a minute. After that the message is not found until the regular check exists, suggested for milestone 4.
-  (agent-resolved: the approved "left for later"; the helpdesk's documentation, read 2026-12-23)
+- Q: What if OpsAgent itself cannot be reached when the helpdesk sends a notice? → A: that
+  message gets no reply until the regular check exists, although the helpdesk still has it. (changed 2026-12-25: this
+  helpdesk does not try again when nothing answers, D-100; the check is in the roadmap)
 - Q: How fast must the reply be? → A: within 1 minute while everything runs. (agent assumption: the system spec's SC-006
   asks this of half of the automatic replies)
 
@@ -135,18 +136,18 @@ other never stop.
 
 ### User Story 5 - We know what the helpdesk lets us do (Priority: P1)
 
-**Why this priority**: the helpdesk's free workspace is the biggest unknown (D-079). If it falls short, the backup is used
-while little is built.
+**Why this priority**: what the helpdesk really allows is the biggest unknown (D-097). If it falls short, we find out while
+little is built.
 
 **Independent Test**: read the record; each line has the date and what really happened.
 
 **Acceptance Scenarios**:
 
-1. **Given** the demo company's workspace, **When** each ability is tried for real, **Then** the record says "worked" or
+1. **Given** the demo company's helpdesk, **When** each ability is tried for real, **Then** the record says "worked" or
    "did not work" for: receiving a signed notice, reading a conversation, replying, writing an internal note, assigning to
    a person, and a key that can only read.
 2. **Given** receiving, reading or replying does not work, **When** the record is written, **Then** building stops and the
-   developer decides about the backup.
+   developer decides what replaces it.
 
 ---
 
@@ -157,7 +158,8 @@ while little is built.
 - **A signed notice OpsAgent cannot read** (a missing conversation number): nothing is saved or sent, and the log says so.
 - **The conversation was deleted** before the reply: no reply, and the story says why.
 - **Two notices about one conversation are handled at the same moment**: still at most one reply per message.
-- **The records cannot be reached**: the notice is not confirmed, so the helpdesk sends it again.
+- **The records cannot be reached**: the notice is not confirmed, so the helpdesk sends it again, a few times within
+  seconds. If the records are still away then, the message gets no reply, as above.
 
 ## Requirements
 
@@ -187,7 +189,7 @@ while little is built.
 - **FR-012**: Everything MUST start with one command, and each part MUST refuse to start when a setting it needs is missing.
   (D-067, D-068)
 - **FR-013**: Every proposed change MUST be checked automatically, without access to any key. (D-067, D-081)
-- **FR-014**: There MUST be a dated record of what the helpdesk's workspace really allows. (D-074, D-079)
+- **FR-014**: There MUST be a dated record of what the helpdesk really allows. (D-074, D-097)
 
 ### Key Entities
 
@@ -218,9 +220,9 @@ while little is built.
 
 ## Assumptions
 
-- Two demo customers are enough. The workspace holds at most 20 contacts.
+- Two demo customers are enough.
 - The developer plays the staff member and reads the messages in the helpdesk, so the reply's promise is true.
-- The developer creates the free workspace and puts its keys in place; agents never see or enter them.
+- The helpdesk runs on the developer's computer. Its keys are made there by a script; agents never see or enter them.
 - Everything runs on the developer's computer. The hosted demo is a later milestone.
 - One copy of each part runs. More copies must not lead to a second reply, but speed with several is not measured.
 

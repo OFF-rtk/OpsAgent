@@ -100,7 +100,8 @@ ticket compared with a human; time to first response and to resolution.
   `decisions.md`.
 - The system spec is clarified (`specs/000-system/spec.md`). The design is approved (`docs/architecture/system-design.md`).
 - Now (2026-12-21): the stack is accepted (D-075 to D-082; D-010 closed). Customers write in the helpdesk's chat
-  window (D-083, replaces D-019's email). Budget: D-082; no paid purchase before 30 December 2026.
+  window (D-083, replaces D-019's email). Changed 2026-12-25: the helpdesk is Chatwoot, run by us, not Intercom (D-097);
+  the hosted demo is one rented server (D-098). Budget: D-099; no paid purchase before 30 December 2026.
 - GitHub is set up (2026-12-21): `OFF-rtk/OpsAgent` is public, `main` is protected (D-084), the machine account
   OFF-rtk-bot does the agents' GitHub work (D-085), and the board is https://github.com/users/OFF-rtk/projects/1
   (D-086, D-087). The developer's SDLC inputs are in `sdlc.md` and D-084 to D-088.
