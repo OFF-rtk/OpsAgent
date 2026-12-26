@@ -13,6 +13,6 @@ Read these before any work, in order:
 - **Never guess.** An unknown that matters is a question for the developer. A reasonable default is written down as an assumption with its reason.
 - **The developer learns from every change.** Explain *why* in PR descriptions: what was chosen, what was rejected, what fails without it. Keep PRs with product code small enough for a person to review in one sitting, or split them; setup and docs PRs may stay whole (D-089).
 - **Secrets:** never commit `.env` files, keys or tokens; never print their values.
-- **Shell:** the developer runs commands in PowerShell. Give runnable commands as PowerShell. Destructive git commands are blocked by a local guard: give the developer the exact command to run themselves instead of working around it.
+- **Shell:** the developer runs commands in Bash on Fedora Linux. Give runnable commands as Bash. Destructive git commands are blocked by a local guard: give the developer the exact command to run themselves instead of working around it.
 
 Code is the truth once it exists: when it disagrees with these files, fix the files in the same PR.

@@ -22,7 +22,7 @@ Todo → In progress.
 ## Hard stops
 Stop, say which one it is, and end the turn. Nothing on GitHub has changed yet.
 - **OFF-rtk is not the active `gh` account.** Never switch it yourself. Ask the developer to run:
-  ```powershell
+  ```bash
   gh auth switch --hostname github.com --user OFF-rtk
   ```
 - **OFF-rtk-bot is not signed in**, or the work account is the active one.

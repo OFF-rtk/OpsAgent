@@ -61,7 +61,7 @@ ticket compared with a human; time to first response and to resolution.
 - Test mode only for payments; demo data is synthetic; no real customer data.
 
 ## Related projects (for context, not dependencies)
-- **Sentinel** (`E:\Sentinel`): behavioural bot and account-takeover detection with an LLM review step
+- **Sentinel**: behavioural bot and account-takeover detection with an LLM review step
   that may only explain, never act. Paused; the developer will finish it in a dedicated week.
 - **Lucid** (lucid.tricerolabs.com): turns a client call into a build spec with confirmed / inferred /
   unclear points. An extraction product. Paused likewise. OpsAgent must not duplicate it: OpsAgent is
@@ -70,7 +70,7 @@ ticket compared with a human; time to first response and to resolution.
 ## Where things live
 | What | Where |
 |---|---|
-| Repository (local) | `E:\OpsAgent` (git; on GitHub: `OFF-rtk/OpsAgent`) |
+| Repository (local) | `~/Projects/opsagent` (git; on GitHub: `OFF-rtk/OpsAgent`) |
 | Agent guide | `.claude/CLAUDE.md` |
 | Way of working | `.claude/sdlc.md` |
 | Decisions | `.claude/decisions.md` |

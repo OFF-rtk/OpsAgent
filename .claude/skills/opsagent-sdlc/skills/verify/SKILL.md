@@ -13,7 +13,7 @@ differs, they win. The developer does the check and closes the issue; you prepar
 - The PR's "After the merge" section and the issue's production verification line in the plan.
 
 ## Outputs
-- Steps the developer can run as they are, in PowerShell, each with what they should see.
+- Steps the developer can run as they are, in Bash, each with what they should see.
 - When it fails: the failure written on the issue, and a proposal for what to do.
 
 ## Board moves
@@ -48,8 +48,8 @@ None of yours when all is well: merging moves the card to Production verificatio
 
 3. **Give the steps**, at most 10, starting from this one. Include one thing that must **not** happen. For each step:
    what to do, what a pass looks like.
-   ```powershell
-   git -C E:\OpsAgent pull
+   ```bash
+   git -C ~/Projects/opsagent pull
    ```
 4. **Ask one question**: did it pass?
    - **Yes**: ask the developer to close the issue on GitHub. Then offer the command that removes this issue's worktree,

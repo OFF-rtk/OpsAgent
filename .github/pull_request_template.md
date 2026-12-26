@@ -27,10 +27,10 @@ Part of #<!-- issue number. Not "Closes": the developer closes the issue after p
 <!-- What this PR does not do, and anything left for a follow-up issue. -->
 
 ## How to QA it
-<!-- Before the merge: exact PowerShell steps, what you should see, one thing that must not happen. At most 10 steps. -->
+<!-- Before the merge: exact Bash steps, what you should see, one thing that must not happen. At most 10 steps. -->
 
 ## After the merge
-<!-- Production verification: exact PowerShell steps and what a pass looks like. Then the developer closes the issue. -->
+<!-- Production verification: exact Bash steps and what a pass looks like. Then the developer closes the issue. -->
 
 ## Questions you should be able to answer about this change
 <!-- 2–4 interview-style questions with short answers, for the reviewer's practice. -->
