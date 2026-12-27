@@ -71,6 +71,7 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    docker compose up -d --wait database
    (cd backend && uv run pytest && uv run ruff check && uv run ruff format --check && uv run pyright &&
      uv run lint-imports)
+   (cd demo-app && uv run pytest && uv run ruff check && uv run ruff format --check && uv run pyright)
    GH_TOKEN=$(gh auth token --user OFF-rtk-bot) gh pr edit <PR> --repo OFF-rtk/OpsAgent --body-file <file>
    ```
    Name folders that start with a dot: pytest skips them otherwise. No `uv`? Use `python -m venv` outside the repo.
@@ -78,7 +79,7 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
    | Check | Needed when | Until it exists |
    |---|---|---|
    | The checks above, on the last commit | always | - |
-   | CI: `gh pr checks <PR> --repo OFF-rtk/OpsAgent` | always. These must pass: **Backend tests**, **Style**, **Types**, **Module borders**, **Working-method tests**, **Committed keys**. Not a test: **Move the card**, the board's job | one that is missing did not run: say so, never "passed". "no checks reported" (exit code 1) means that none ran, not that one failed |
+   | CI: `gh pr checks <PR> --repo OFF-rtk/OpsAgent` | always. These must pass: **Backend tests**, **Style**, **Types**, **Module borders**, **Demo app**, **Working-method tests**, **Committed keys**. Not a test: **Move the card**, the board's job | one that is missing did not run: say so, never "passed". "no checks reported" (exit code 1) means that none ran, not that one failed |
    | Playwright (tests in a real browser) | a screen changes | check the screen by hand in the built-in browser |
    | Evaluation suite, before and after | a prompt, model, policy, tool or rule changes | "not run: no suite yet", as the first Known limit |
    | The container images | how the app is built or started changes | run it with the project's own start command |

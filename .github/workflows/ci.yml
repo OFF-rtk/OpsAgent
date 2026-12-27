@@ -75,6 +75,26 @@ jobs:
       - run: uv run --locked lint-imports
         working-directory: backend
 
+  # The invented company's app is a project of its own (D-094), so one job holds all of its checks.
+  demo-app:
+    name: Demo app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: demo-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: uv run --locked pytest
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      - run: uv run --locked pyright
+
   working-method-tests:
     name: Working-method tests
     runs-on: ubuntu-24.04

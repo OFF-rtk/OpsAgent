@@ -80,6 +80,7 @@ ticket compared with a human; time to first response and to resolution.
 | Roadmap: the draft order of the milestones, with the user stories each one finishes | `specs/roadmap.md` |
 | An issue's code trace and tasks | `specs/<NNN-name>/issues/<issue>-<slug>/` |
 | OpsAgent itself: the API and, later, the worker (D-094) | `backend/`; start with `src/opsagent/api.py` |
+| The invented company's app: one page with the chat window (D-014, D-094) | `demo-app/`; start with its `README.md` |
 | Settings read from the environment; database scripts | `backend/src/opsagent/settings.py`; `backend/migrations/` |
 | Module borders (D-066) | `backend/pyproject.toml`, under `tool.importlinter` |
 | What starts on the laptop: for now the database, which the tests need too | `compose.yaml` |

@@ -74,6 +74,17 @@ Redis 7 MB. The limits in `helpdesk/compose.yaml` add up to 3.6 GB.
   assigned to them.
 - **Only this laptop reaches it**: on every other address of the laptop, nothing answered on Chatwoot's port.
 
+## Two customers in one browser
+Tried on 2026-12-27 with the demo app (issue 24), in one tab of Chromium 161 without a visible window.
+
+The chat window keeps the session on **our** page, in two cookies: `cw_conversation` and `cw_user_<website token>`. A page
+for the next customer that leaves them there opens the window with the earlier customer's session. It changes over only
+when Chatwoot accepts the new proof; with that request blocked, Ben's window showed Ana's message. The demo app therefore
+expires both cookies each time it sends a customer's page. With that, Ana, Ben, Ana, Ben each saw only their own messages,
+also with the request blocked, after the Back button, and in two tabs. Each got their conversation back.
+
+`window.$chatwoot.reset()` removes the same two cookies, but only after the window has already loaded, and `chatwoot:ready`
+does not come again afterwards (read in `sdk.js` of 4.21.0).
+
 ## Not tried
-A chat window behind a tunnel, two customers in one browser one after the other (issue 24), Firefox and phones, and many
-visitors at once.
+A chat window behind a tunnel, Firefox and phones, and many visitors at once.
