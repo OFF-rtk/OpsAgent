@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 WORKFLOW = Path(__file__).resolve().parent.parent / "workflows/ci.yml"
-CHECKS = ["Backend tests", "Style", "Types", "Module borders", "Working-method tests", "Committed keys"]
+CHECKS = ["Backend tests", "Style", "Types", "Module borders", "Demo app", "Working-method tests",
+          "Committed keys"]
 
 
 def workflow():
