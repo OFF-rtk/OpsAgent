@@ -34,7 +34,11 @@ def api(monkeypatch: pytest.MonkeyPatch, database: SlowDatabase) -> TestClient:
 def in_time[T](database: SlowDatabase, *calls: Callable[[], T]) -> list[T]:
     """Runs the calls at once; each must answer while Chatwoot still waits."""
     answers: list[T] = []
-    threads = [threading.Thread(target=lambda call=call: answers.append(call()), daemon=True) for call in calls]
+
+    def answer(call: Callable[[], T]) -> None:
+        answers.append(call())
+
+    threads = [threading.Thread(target=answer, args=(call,), daemon=True) for call in calls]
     end = time.monotonic() + CHATWOOT_GIVES_UP
     for thread in threads:
         thread.start()

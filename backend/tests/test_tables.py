@@ -7,8 +7,7 @@ import pytest
 
 NOTICE = b"INSERT INTO notices (message_number, topic, conversation_number) VALUES (%s, 'message_created', 7)"
 JOB = (
-    b"INSERT INTO jobs (notice_id, conversation_number, state)"
-    b" SELECT id, 7, %s FROM notices WHERE message_number = %s"
+    b"INSERT INTO jobs (notice_id, conversation_number, state) SELECT id, 7, %s FROM notices WHERE message_number = %s"
 )
 
 

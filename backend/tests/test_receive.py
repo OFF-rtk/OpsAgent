@@ -41,9 +41,7 @@ def test_a_customers_message_is_saved_with_one_job_and_confirmed(client: TestCli
 @pytest.mark.parametrize("table", ["notices", "jobs", "steps"])
 def test_it_is_not_confirmed_when_the_save_fails_at_the_very_end(client: TestClient, migrated_url: str, table: str):
     with psycopg.connect(migrated_url) as connection:
-        connection.execute(
-            b"CREATE FUNCTION fail() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RAISE ''no room''; END'"
-        )
+        connection.execute(b"CREATE FUNCTION fail() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RAISE ''no room''; END'")
         connection.execute(
             f"CREATE CONSTRAINT TRIGGER at_commit AFTER INSERT ON {table} DEFERRABLE INITIALLY DEFERRED"
             " FOR EACH ROW EXECUTE FUNCTION fail()".encode()

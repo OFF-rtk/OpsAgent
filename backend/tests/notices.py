@@ -19,7 +19,7 @@ def example(name: str) -> dict[str, Any]:
 
 
 def customer_message(message: int = 101, conversation: int = 7, **changes: Any) -> bytes:
-    notice = example("notice-customer-message") | {"id": message} | changes
+    notice: dict[str, Any] = {**example("notice-customer-message"), "id": message, **changes}
     notice["conversation"] = notice["conversation"] | {"id": conversation}
     return json.dumps(notice).encode()
 

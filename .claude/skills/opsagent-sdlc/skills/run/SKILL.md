@@ -67,7 +67,7 @@ git -c user.name="OFF-rtk-bot" -c user.email="371787375+OFF-rtk-bot@users.norepl
 8. **Test it for real.** First tick the last tasks, commit and push; every check runs on that commit. Write each check,
    its command and result in the PR's text. One that did not run is listed as not run, with the reason; never as passed.
    ```bash
-   uv run --with pytest pytest .claude/skills/opsagent-sdlc/tests .github/scripts
+   uv run --with pytest pytest .claude/skills/opsagent-sdlc/tests .github/scripts helpdesk trials/chatwoot
    docker compose up -d --wait database
    (cd backend && uv run pytest && uv run ruff check && uv run ruff format --check && uv run pyright &&
      uv run lint-imports)

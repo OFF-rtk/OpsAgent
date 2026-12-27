@@ -40,12 +40,14 @@ containers = ["opsagent"]
 exhaustive = true  # a new module fails the check until it is placed here
 # A layer may import from the layers below it, never from above. ":" means that neighbours may import each other.
 layers = [
-    "api",
+    "api : story",
+    "tickets",
+    "adapters",
     "records : settings",
 ]
 
 [[tool.importlinter.contracts]]
-name = "Only the Intercom client calls other systems"
+name = "Only the Chatwoot client calls other systems"
 type = "forbidden"
 source_modules = ["opsagent"]
 forbidden_modules = ["httpx", "httpx2"]  # issue 23 adds the client, as the one exception
