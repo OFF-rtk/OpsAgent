@@ -43,3 +43,9 @@ def test_nothing_from_outside_can_change_unnoticed():
 def test_no_job_hides_a_failure():
     assert "continue-on-error" not in workflow()
     assert not re.search(r"\|\| *true", workflow())
+
+
+def test_the_run_skill_tests_the_same_folders():
+    skill = (WORKFLOW.parents[2] / ".claude/skills/opsagent-sdlc/skills/run/SKILL.md").read_text(encoding="utf-8")
+    folders = re.search(r"pytest (\.claude/.+)$", workflow(), re.M)[1]
+    assert f"uv run --with pytest pytest {folders}\n" in skill

@@ -11,6 +11,7 @@ from opsagent.api import create_app
 
 def api(monkeypatch: pytest.MonkeyPatch, database_url: str) -> TestClient:
     monkeypatch.setenv("DATABASE_URL", database_url)
+    monkeypatch.setenv("CHATWOOT_BOT_SECRET", "test-signing-secret")
     return TestClient(create_app())
 
 

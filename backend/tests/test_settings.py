@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from opsagent.settings import SettingsError, load_settings
+from opsagent.settings import SettingsError, load_api_settings, load_settings
 
 NEEDED = {"DATABASE_URL": "postgresql://user:s3cret@db.example/opsagent"}
 
@@ -60,3 +60,25 @@ def test_the_api_does_not_start_and_its_output_names_the_setting(value: str | No
     output = done.stdout + done.stderr
     assert "DATABASE_URL" in output
     assert "s3cret" not in output and "0th3r" not in output
+
+
+API_NEEDS = NEEDED | {"CHATWOOT_BOT_SECRET": "n0tice-s3cret"}
+
+
+def test_the_api_also_needs_the_signing_secret():
+    assert load_api_settings(API_NEEDS).chatwoot_bot_secret == "n0tice-s3cret"
+
+
+@pytest.mark.parametrize("name", API_NEEDS)
+@pytest.mark.parametrize("empty", [None, "", "  "])
+def test_a_missing_setting_of_the_api_is_named(name: str, empty: str | None):
+    environment = {key: value for key, value in API_NEEDS.items() if key != name}
+    if empty is not None:
+        environment[name] = empty
+    with pytest.raises(SettingsError, match=name) as caught:
+        load_api_settings(environment)
+    assert "s3cret" not in str(caught.value)
+
+
+def test_printing_the_api_settings_hides_the_secret():
+    assert "s3cret" not in repr(load_api_settings(API_NEEDS))
