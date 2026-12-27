@@ -28,7 +28,7 @@ def versions(database_url: str) -> list[tuple[str]]:
 
 def test_the_scripts_run_forwards_again_and_back(database_url: str):
     assert alembic("upgrade", "head", database_url) == ""
-    assert versions(database_url) == [("0001",)]
+    assert versions(database_url) == [("0002",)]
     assert alembic("upgrade", "head", database_url) == "", "a second run changes nothing"
     assert alembic("downgrade", "base", database_url) == ""
     assert versions(database_url) == []
