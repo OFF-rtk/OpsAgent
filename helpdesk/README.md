@@ -46,3 +46,12 @@ sed -i '/^CHATWOOT_/d' .env
 What each name in `.env` means is in [`.env.example`](../.env.example). Chatwoot sends its notices to port 8000 of this
 computer, at `/webhooks/chatwoot`, on Docker's own address (`172.17.0.1` on most computers). A program that listens only on
 `127.0.0.1` does not get them, and one that listens on `0.0.0.0` can be reached from your whole network.
+
+To start OpsAgent's API where Chatwoot finds it, from the repository's main folder:
+
+```bash
+docker compose up -d --wait database
+cd backend
+uv run --env-file ../.env alembic upgrade head
+uv run --env-file ../.env uvicorn --factory opsagent.api:create_app --host 172.17.0.1 --port 8000
+```

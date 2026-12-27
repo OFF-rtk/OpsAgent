@@ -1,7 +1,7 @@
 # Knowledge base: OpsAgent (working name)
 
-Last updated: 2026-12-23. The working method is built (milestone 0); of the product, only the
-empty backend exists.
+Last updated: 2026-12-23. The working method is built (milestone 0); of the product, the backend
+receives Chatwoot's notices and saves them (issue 21); nothing answers them yet.
 If code and this file disagree, the code wins: fix this file in the same PR.
 
 ## What it is
@@ -82,6 +82,7 @@ ticket compared with a human; time to first response and to resolution.
 | OpsAgent itself: the API and, later, the worker (D-094) | `backend/`; start with `src/opsagent/api.py` |
 | Settings read from the environment; database scripts | `backend/src/opsagent/settings.py`; `backend/migrations/` |
 | Module borders (D-066) | `backend/pyproject.toml`, under `tool.importlinter` |
+| Receiving Chatwoot's notices, and the story command (`python -m opsagent.story <conversation>`) | `backend/src/opsagent/`: `adapters/helpdesk/`, `tickets/`, `story.py` |
 | What starts on the laptop: for now the database, which the tests need too | `compose.yaml` |
 | Chatwoot, the helpdesk (D-097): starting it, its invented company and its keys | `helpdesk/`; start with its `README.md` |
 | What Chatwoot really does, tried and dated; the script that tries it, and its answers as test examples | `docs/integrations/chatwoot.md`; `trials/chatwoot/` |
